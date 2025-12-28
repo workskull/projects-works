@@ -1,0 +1,38 @@
+[
+    {
+        "title": "Muslim-tools",
+        "desc": "Alat belajar Islam, tersedia <a href='/projects/islam/alat/tasbih'><b>Tasbih</b></a> dan <a href='/projects/islam/alat/zakat'><b>Zakat</b></a>",
+        "tech": "HTML/CSS/JS",
+        "link": "/projects/islam"
+    },
+    {
+        "title": "GitDev Tools Web-App",
+        "desc": "Alat untuk memudahkan pengembangan project",
+        "tech": "HTML/CSS/JS",
+        "link": "https://flessan.pages.dev/git"
+    },
+    {
+        "title": "Hafilist",
+        "desc": "Pelacak Keuangan Pribadi dengan fitur pelacakan pengeluaran dan pemasukan, serta fitur pelacakan tabungan.",
+        "tech": "HTML/CSS/JS",
+        "link": "/projects/hafilist"
+    },
+    {
+        "title": "",
+        "desc": "Dashboard analitik data real-time menggunakan library visualisasi grafik terkini.",
+        "tech": "HTML/CSS/JS/PHP",
+        "link": "#"
+    },
+    {
+        "title": "Skull Chat App",
+        "desc": "Aplikasi chatting real-time dengan enkripsi end-to-end dan tema gelap.",
+        "tech": "HTML/CSS/JS/PHP",
+        "link": "#"
+    },
+    {
+        "title": "CloudSec Manager",
+        "desc": "Tools manajemen keamanan cloud infrastructure untuk startup.",
+        "tech": "HTML/CSS/JS/PHP",
+        "link": "#"
+    }
+]

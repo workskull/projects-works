@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-6MTGVHPBL0"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-6MTGVHPBL0');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Steam Markup Generator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Motiva+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="gaya.css">
+    <link rel="icon" type="image/png" href="steam.png">
+</head>
+
+<body>
+    <div class="container">
+        <div class="ribbon">
+            <span>mod</span>
+        </div>
+        <header>
+            <img src="steam.png" alt="Steam Logo" class="header-logo">
+            <span class="header-text">Steam Markup Generator</span>
+            <div class="tooltp">for <a href="https://steamcommunity.com/id/flessan/" target="_blank">steam</a> comments
+                section</div>
+        </header>
+
+        <div class="buttons">
+            <button data-tag="h1">H1<span class="tooltip">Ctrl + Shift + H</span></button>
+            <button data-tag="h2">H2<span class="tooltip">Header 2</span></button>
+            <button data-tag="h3">H3<span class="tooltip">Header 3</span></button>
+            <button data-tag="b">B<span class="tooltip">Ctrl + B</span></button>
+            <button data-tag="u">U<span class="tooltip">Ctrl + U</span></button>
+            <button data-tag="i">I<span class="tooltip">Ctrl + I</span></button>
+            <button data-tag="strike">Strike<span class="tooltip">Ctrl + Shift + X</span></button>
+            <button data-tag="spoiler">Spoiler<span class="tooltip">||A Spoiler Block||</span></button>
+            <button data-tag="url">URL<span class="tooltip">Ctrl + K</span></button>
+            <button data-tag="img">IMG<span class="tooltip">Insert Image URL</span></button>
+            <button data-tag="noparse">Noparse<span class="tooltip">Noparse Block</span></button>
+            <button data-tag="hr">HR<span class="tooltip">Horizontal Rule</span></button>
+            <button data-tag="code">Code<span class="tooltip">Code Block</span></button>
+            <button data-tag="quote">Quote<span class="tooltip">Quote Block</span></button>
+        </div>
+
+        <div class="editor-preview-container">
+            <textarea id="editor"></textarea>
+            <div class="vertical-rule"></div>
+            <div id="preview"></div>
+        </div>
+
+    </div>
+
+    <div class="quote-modal modal" id="quoteModal">
+        <div class="modal-content">
+            <span class="modal-close"
+                onclick="document.getElementById('quoteModal').style.display='none'">&times;</span>
+            <label for="author">Author:</label>
+            <input type="text" id="author" placeholder="Enter author name">
+
+            <label for="quoteText">Quote:</label>
+            <textarea id="quoteText" placeholder="Enter the text you want to quote"></textarea>
+
+            <button id="insertQuote">Insert</button>
+        </div>
+    </div>
+
+    <div class="modal" id="urlModal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="document.getElementById('urlModal').style.display='none'">&times;</span>
+            <h2>Insert URL</h2>
+
+            <label for="urlInput">URL:</label>
+            <input type="url" id="urlInput" required>
+
+            <label for="urlText">Link Text:</label>
+            <textarea id="urlText" rows="4"></textarea>
+
+            <button id="insertUrl">Insert URL</button>
+        </div>
+    </div>
+
+    <div class="modal" id="imgModal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="document.getElementById('imgModal').style.display='none'">&times;</span>
+            <h2>Insert Image</h2>
+
+            <label for="imgUrl">Image URL:</label>
+            <input type="url" id="imgUrl" required>
+
+            <button id="insertImg">Insert Image</button>
+        </div>
+    </div>
+
+    <footer>
+        <br>this is modified version by <a href="https://github.com/workskull" target="_blank">workskull</a>
+        <br>original site: <a href="https://bijx.github.io/Steam-Markup-Generator/"
+            target="_blank">Steam-Markup-Generator</a> by <a href="https://github.com/bjix" target="_blank">bjix</a>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

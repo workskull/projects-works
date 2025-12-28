@@ -1,0 +1,16 @@
+{
+  "name": "Hafilist - Pelacak Keuangan Pribadi",
+  "short_name": "Hafilist",
+  "start_url": "/projects/hafilist",
+  "display": "standalone",
+  "background_color": "#4e54c8",
+  "theme_color": "#4e54c8",
+  "description": "Pelacak keuangan pribadi dengan fitur pelacakan pengeluaran dan pemasukan, serta fitur pelacakan tabungan.",
+  "icons": [
+    {
+      "src": "logo.png",
+      "sizes": "96x96",
+      "type": "image/png"
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Skenpat-Chess">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#0f0f0f">
+    <link rel="stylesheet" href="gaya.sidi.css">
+    <title>Skenpat-Clock-Chess</title>
+    <link rel="manifest"
+        href="data:application/json;base64,eyJuYW1lIjoiQ2hlc3MgQ2xvY2sgUHJvIiwic2hvcnRfbmFtZSI6IkNoZXNzIENsb2NrIiwic3RhcnRfdXJsIjoiLiIsImRpc3BsYXkiOiJzdGFuZGFsb25lIiwiYmFja2dyb3VuZF9jb2xvciI6IiMwZjBmMGYiLCJ0aGVtZV9jb2xvciI6IiMwZjBmMGYiLCJvcmllbnRhdGlvbiI6InBvcnRyYWl0IiwiaWNvbnMiOlt7InNyYyI6ImRhdGE6aW1hZ2Uvc3ZnK3htbCwlM0NzdmcgeG1sbnM9J2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJyB2aWV3Qm94PScwIDAgMjQgMjQnJTNFJTNDcGF0aCBmaWxsPSclMjNmNDY5MDAnIGQ9J00xMiAyQzYuNDggMiAyIDYuNDggMiAxMnM0LjQ4IDEwIDEwIDEwIDEwLTQuNDggMTAtMTBTMTcuNTIgMiAxMiAyem0wIDE4Yy00LjQxIDAtOC0zLjU5LTgtOHMzLjU5LTggOC04IDggMy41OSA4IDgtMy41OSA4LTggOHonLyUzRSUzQ3BhdGggZmlsbD0nJTIzZjQ2OTAwJyBkPSdNMTIuNSA3SDExdjZsNS4yNSAzLjE1Ljc1LTEuMjMtNC41LTIuNzJWNHonLyUzRSUzQy9zdmclM0UiLCJzaXplcyI6IjE5MngxOTIiLCJ0eXBlIjoiaW1hZ2Uvc3ZnK3htbCIsInB1cnBvc2UiOiJhbnkgbWFzayJ9XX0=">
+</head>
+
+<body>
+    <div class="app">
+        <div class="header">
+            <div class="logo">
+                <span>⏱️</span>
+            </div>
+            <div class="header-buttons">
+                <button class="header-btn" id="themeToggle">/\</button>
+                <button class="header-btn" id="fullscreenToggle">⛶</button>
+            </div>
+        </div>
+
+        <div class="game-frame">
+            <div class="clocks">
+                <div class="player top" data-player="1">
+                    <div class="info name">Player 1</div>
+                    <div class="time">10:00</div>
+                    <div class="info moves">0 moves</div>
+                    <div class="info increment">+0s</div>
+                    <div class="start-hint" id="topHint">Tap to start</div>
+                </div>
+                <div class="player bottom" data-player="2">
+                    <div class="info name">Player 2</div>
+                    <div class="time">10:00</div>
+                    <div class="info moves">0 moves</div>
+                    <div class="info increment">+0s</div>
+                    <div class="start-hint" id="bottomHint">Tap to start</div>
+                </div>
+            </div>
+            <div class="in-game-menu" id="inGameMenu">
+                <button class="menu-btn" id="mainMenuBtn">
+                    <span>☰</span> Menu
+                </button>
+            </div>
+        </div>
+
+        <div class="start" id="start">
+            <div class="start-panel">
+                <h1>⏱️</h1>
+
+                <div class="tabs">
+                    <button class="tab active" data-tab="game">Game</button>
+                    <button class="tab" data-tab="players">Players</button>
+                    <button class="tab" data-tab="history">History</button>
+                </div>
+
+                <div class="tab-content active" id="game-tab">
+                    <div class="presets">
+                        <button class="preset" data-time="60" data-inc="0">
+                            1+0
+                            <span>Bullet</span>
+                        </button>
+                        <button class="preset" data-time="300" data-inc="0">
+                            5+0
+                            <span>Blitz</span>
+                        </button>
+                        <button class="preset" data-time="600" data-inc="0">
+                            10+0
+                            <span>Rapid</span>
+                        </button>
+                        <button class="preset" data-time="1800" data-inc="0">
+                            30+0
+                            <span>Classical</span>
+                        </button>
+                    </div>
+                    <div class="custom-time">
+                        <label>Custom:</label>
+                        <input type="number" id="customMinutes" placeholder="Min" min="1" max="180" value="10">
+                        <span>min</span>
+                        <input type="number" id="customIncrement" placeholder="Inc" min="0" max="60" value="0">
+                        <span>sec</span>
+                        <p></br>
+                            <button class="menu-btn primary" id="customStartBtn">Start</button>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="players-tab">
+                    <div class="player-names">
+                        <input type="text" class="player-name-input" id="player1Name" placeholder="Player 1 Name"
+                            value="Player 1">
+                        <input type="text" class="player-name-input" id="player2Name" placeholder="Player 2 Name"
+                            value="Player 2">
+                    </div>
+                    <div class="chess-board" id="chessBoard">
+                        <!-- Chess board will be generated by JavaScript -->
+                    </div>
+                </div>
+
+                <div class="tab-content" id="history-tab">
+                    <div class="history-panel" id="historyPanel">
+                        <!-- Game history will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <div class="menu-buttons">
+                    <button class="menu-btn" id="settingsMenuBtn">
+                        <span>⚙️</span> Settings
+                    </button>
+                    <button class="menu-btn" id="pauseMenuBtn" style="display: none;">
+                        <span>⏸️</span> Pause
+                    </button>
+                    <button class="menu-btn" id="resetMenuBtn" style="display: none;">
+                        <span>🔄</span> Reset
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="game-over" id="gameOver">
+            <div class="game-over-content">
+                <h2 id="winner">Player 1 Wins!</h2>
+                <div id="gameStats"></div>
+                <button onclick="game.newGame()">Play Again</button>
+                <button onclick="game.showStart()">Menu</button>
+            </div>
+        </div>
+
+        <div class="settings" id="settings">
+            <div class="settings-panel">
+                <h2>⚙️ Settings</h2>
+                <div class="setting-item">
+                    <span>Sound Effects</span>
+                    <div class="toggle active" id="soundToggle"></div>
+                </div>
+                <div class="setting-item">
+                    <span>Vibration</span>
+                    <div class="toggle active" id="vibrationToggle"></div>
+                </div>
+                <div class="setting-item">
+                    <span>Show Move Counter</span>
+                    <div class="toggle active" id="movesToggle"></div>
+                </div>
+                <div class="setting-item">
+                    <span>Show Increment</span>
+                    <div class="toggle active" id="incrementToggle"></div>
+                </div>
+                <div class="setting-item">
+                    <span>Tournament Mode</span>
+                    <div class="toggle" id="tournamentToggle"></div>
+                </div>
+                <div class="setting-item">
+                    <span>Best of (Games)</span>
+                    <input type="number" id="bestOf" min="1" max="15" value="1"
+                        style="width: 60px; padding: 5px; background: rgba(255,255,255,0.1); border: 1px solid #333; border-radius: 8px; color: white;">
+                </div>
+                <div class="setting-item">
+                    <span>Sound Theme</span>
+                    <select id="soundTheme"
+                        style="width: 120px; padding: 5px; background: rgba(255,255,255,0.1); border: 1px solid #333; border-radius: 8px; color: white;">
+                        <option value="classic">Classic</option>
+                        <option value="modern">Modern</option>
+                        <option value="digital">Digital</option>
+                    </select>
+                </div>
+                <button class="menu-btn primary" id="closeSettingsBtn"
+                    style="margin-top: 20px; width: 100%;">Close</button>
+            </div>
+        </div>
+
+        <div class="tournament-info" id="tournamentInfo" style="display: none;">
+            <div id="tournamentScore"></div>
+        </div>
+    </div>
+
+    <script src="otak.danu.js"></script>
+</body>
+
+</html>
