@@ -1,4 +1,16 @@
 <!DOCTYPE html>
+<html>
+
+<head>
+    <meta http-equiv="refresh" content="0; url=./beranda" />
+</head>
+
+<body>
+    <p>Redirecting...<a href="./beranda">klik ini</p>
+</body>
+
+</html>
+<!DOCTYPE html>
 <html lang="id">
 
 <head>
@@ -281,40 +293,94 @@
 
         /* Search Bar Styling */
         .search-container {
-            max-width: 600px;
-            margin: 0 auto 3rem;
+            max-width: 650px;
+            margin: 0 auto 3.5rem;
             position: relative;
+            perspective: 1000px;
+        }
+
+        .search-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+            background: var(--bg-body);
+            border-radius: 14px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 2px solid transparent;
+            box-shadow: 0 4px 20px -5px rgba(0, 0, 0, 0.05);
+        }
+
+        .search-wrapper:focus-within {
+            background: #fff;
+            border-color: var(--skull-primary);
+            box-shadow: 0 10px 30px -10px rgba(44, 62, 80, 0.15);
+            transform: translateY(-2px);
         }
 
         .search-input {
             width: 100%;
-            padding: 16px 24px 16px 50px;
-            /* Left padding for icon */
-            font-size: 1rem;
+            padding: 18px 50px 18px 55px;
+            font-size: 1.05rem;
             font-family: 'Outfit', sans-serif;
-            border-radius: 12px;
-            border: 2px solid transparent;
-            background: var(--bg-body);
+            border: none;
+            background: transparent;
             color: var(--text-main);
-            transition: all 0.3s ease;
-            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.02);
-        }
-
-        .search-input:focus {
             outline: none;
-            background: #fff;
-            border-color: var(--skull-primary);
-            box-shadow: 0 0 0 4px rgba(44, 62, 80, 0.1);
         }
 
         .search-icon {
             position: absolute;
-            left: 18px;
-            top: 50%;
-            transform: translateY(-50%);
+            left: 20px;
             color: var(--text-muted);
-            font-size: 1.2rem;
+            font-size: 1.4rem;
             pointer-events: none;
+            transition: color 0.3s;
+        }
+
+        .search-wrapper:focus-within .search-icon {
+            color: var(--skull-primary);
+        }
+
+        .search-clear {
+            position: absolute;
+            right: 18px;
+            width: 24px;
+            height: 24px;
+            background: #dfe6e9;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.2s;
+        }
+
+        .search-clear.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .search-clear:hover {
+            background: var(--skull-primary);
+            color: white;
+        }
+
+        .search-stats {
+            position: absolute;
+            bottom: -30px;
+            left: 5px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            opacity: 0.8;
+        }
+
+        .search-stats b {
+            color: var(--skull-primary);
         }
 
         /* Project Grid */
@@ -652,9 +718,17 @@
 
             <!-- Search Feature (No Filters) -->
             <div class="search-container">
-                <i class="ph ph-magnifying-glass search-icon"></i>
-                <input type="text" id="projectSearch" class="search-input"
-                    placeholder="Cari nama proyek, teknologi, atau deskripsi...">
+                <div class="search-wrapper">
+                    <i class="ph ph-magnifying-glass search-icon"></i>
+                    <input type="text" id="projectSearch" class="search-input"
+                        placeholder="Cari nama proyek, teknologi, atau deskripsi..." autocomplete="off">
+                    <div id="searchClear" class="search-clear">
+                        <i class="ph ph-x"></i>
+                    </div>
+                </div>
+                <div class="search-stats" id="searchStats">
+                    Menampilkan <b>0</b> proyek
+                </div>
             </div>
 
             <!-- Grid Container (Populated by JS) -->
@@ -766,6 +840,8 @@
         // --- 2. Project Data Management ---
         const projectsGrid = document.getElementById('projectsGrid');
         const searchInput = document.getElementById('projectSearch');
+        const searchClear = document.getElementById('searchClear');
+        const searchStats = document.getElementById('searchStats');
         const noResults = document.getElementById('noResults');
 
         let allProjects = [];
@@ -776,15 +852,22 @@
             const cards = projectsGrid.querySelectorAll('.project-card');
             cards.forEach(card => card.remove());
 
+            // Update stats
+            updateStats(projects.length, allProjects.length);
+
             if (projects.length === 0) {
                 noResults.style.display = 'block';
+                projectsGrid.style.display = 'block'; // Ensure grid is visible for empty message
             } else {
                 noResults.style.display = 'none';
+                projectsGrid.style.display = 'grid'; // Restore grid
 
-                projects.forEach(project => {
+                projects.forEach((project, index) => {
                     // Create Card HTML
                     const card = document.createElement('article');
                     card.className = 'project-card';
+                    // Add subtle animation delay for staggered entrance
+                    card.style.animationDelay = `${index * 0.05}s`;
 
                     card.innerHTML = `
                         <div class="project-header">
@@ -801,6 +884,15 @@
                     `;
                     projectsGrid.appendChild(card);
                 });
+            }
+        }
+
+        function updateStats(filteredCount, totalCount) {
+            const searchTerm = searchInput.value.trim();
+            if (searchTerm === "") {
+                searchStats.innerHTML = `Total <b>${totalCount}</b> proyek tersedia`;
+            } else {
+                searchStats.innerHTML = `Menampilkan <b>${filteredCount}</b> dari <b>${totalCount}</b> proyek`;
             }
         }
 
@@ -822,6 +914,13 @@
         searchInput.addEventListener('input', (e) => {
             const searchTerm = e.target.value.toLowerCase();
 
+            // Toggle clear button
+            if (searchTerm.length > 0) {
+                searchClear.classList.add('visible');
+            } else {
+                searchClear.classList.remove('visible');
+            }
+
             const filteredProjects = allProjects.filter(project => {
                 return (
                     project.title.toLowerCase().includes(searchTerm) ||
@@ -831,6 +930,14 @@
             });
 
             renderProjects(filteredProjects);
+        });
+
+        // Clear search
+        searchClear.addEventListener('click', () => {
+            searchInput.value = '';
+            searchClear.classList.remove('visible');
+            searchInput.focus();
+            renderProjects(allProjects);
         });
 
         // Initialize

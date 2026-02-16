@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Quick Note - Browser Style</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css">
+
+    <style>
+        :root {
+            --primary-color: #4285f4;
+            --secondary-color: #34a853;
+            --danger-color: #ea4335;
+            --warning-color: #fbbc05;
+            --bg-color: #f8f9fa;
+            --text-color: #202124;
+            --border-color: #dadce0;
+            --shadow: 0 1px 6px rgba(32, 33, 36, .28);
+            --browser-bg: #fff;
+            --address-bar-bg: #f1f3f4;
+            --tab-bg: #e8eaed;
+            --status-bar-bg: #f8f9fa;
+        }
+
+        [data-theme="dark"] {
+            --primary-color: #8ab4f8;
+            --secondary-color: #81c995;
+            --danger-color: #f28b82;
+            --warning-color: #fdd663;
+            --bg-color: #202124;
+            --text-color: #e8eaed;
+            --border-color: #5f6368;
+            --shadow: 0 1px 6px rgba(0, 0, 0, .5);
+            --browser-bg: #292a2d;
+            --address-bar-bg: #202124;
+            --tab-bg: #3c4043;
+            --status-bar-bg: #292a2d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: background-color 0.3s, color 0.3s;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .browser-container {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+            box-shadow: var(--shadow);
+            background-color: var(--browser-bg);
+        }
+
+        .browser-header {
+            background-color: var(--tab-bg);
+            display: flex;
+            align-items: center;
+            padding: 8px 12px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .browser-controls {
+            display: flex;
+            gap: 8px;
+            margin-right: 15px;
+        }
+
+        .browser-control {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .browser-control.close {
+            background-color: #ff5f57;
+        }
+
+        .browser-control.minimize {
+            background-color: #ffbd2e;
+        }
+
+        .browser-control.maximize {
+            background-color: #28ca42;
+        }
+
+        .browser-tabs {
+            display: flex;
+            flex: 1;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .browser-tabs::-webkit-scrollbar {
+            display: none;
+        }
+
+        .browser-tab {
+            background-color: var(--browser-bg);
+            padding: 6px 12px;
+            border-radius: 8px 8px 0 0;
+            margin-right: 5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            white-space: nowrap;
+            position: relative;
+        }
+
+        .browser-tab.active {
+            background-color: var(--browser-bg);
+            z-index: 1;
+        }
+
+        .browser-tab i {
+            font-size: 14px;
+        }
+
+        .tab-close {
+            margin-left: 5px;
+            font-size: 12px;
+            opacity: 0.7;
+        }
+
+        .tab-close:hover {
+            opacity: 1;
+        }
+
+        .browser-nav {
+            display: flex;
+            align-items: center;
+            padding: 8px 15px;
+            background-color: var(--address-bar-bg);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 5px;
+            margin-right: 10px;
+        }
+
+        .nav-button {
+            background: none;
+            border: none;
+            color: var(--text-color);
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0.8;
+            transition: opacity 0.2s, background-color 0.2s;
+        }
+
+        .nav-button:hover {
+            opacity: 1;
+            background-color: rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-button:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .address-bar {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            background-color: var(--browser-bg);
+            border-radius: 16px;
+            padding: 0 10px;
+            height: 32px;
+            border: 1px solid var(--border-color);
+        }
+
+        .address-bar i {
+            margin-right: 8px;
+            color: var(--primary-color);
+        }
+
+        .address-bar input {
+            flex: 1;
+            border: none;
+            background: none;
+            outline: none;
+            color: var(--text-color);
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+        }
+
+        .browser-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .note-toolbar {
+            display: flex;
+            align-items: center;
+            padding: 10px 15px;
+            background-color: var(--browser-bg);
+            border-bottom: 1px solid var(--border-color);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tool-group {
+            display: flex;
+            gap: 5px;
+            align-items: center;
+            padding: 0 10px;
+            border-right: 1px solid var(--border-color);
+        }
+
+        .tool-group:last-child {
+            border-right: none;
+        }
+
+        .tool-button {
+            background: none;
+            border: none;
+            color: var(--text-color);
+            width: 32px;
+            height: 32px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0.8;
+            transition: opacity 0.2s, background-color 0.2s;
+        }
+
+        .tool-button:hover {
+            opacity: 1;
+            background-color: rgba(0, 0, 0, 0.05);
+        }
+
+        .tool-button.active {
+            background-color: var(--primary-color);
+            color: white;
+            opacity: 1;
+        }
+
+        .note-title {
+            padding: 10px 15px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .note-title input {
+            width: 100%;
+            border: none;
+            background: none;
+            outline: none;
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        .note-editor-container {
+            flex: 1;
+            display: flex;
+            overflow: hidden;
+        }
+
+        .note-editor {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+        }
+
+        .note-textarea {
+            width: 100%;
+            height: 100%;
+            border: none;
+            outline: none;
+            font-size: 16px;
+            line-height: 1.5;
+            resize: none;
+            background: none;
+            color: var(--text-color);
+            font-family: inherit;
+        }
+
+        .note-preview {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            border-left: 1px solid var(--border-color);
+            display: none;
+        }
+
+        .note-preview.active {
+            display: block;
+        }
+
+        .note-preview h1,
+        .note-preview h2,
+        .note-preview h3 {
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        .note-preview p {
+            margin-bottom: 15px;
+        }
+
+        .note-preview code {
+            background-color: rgba(0, 0, 0, 0.05);
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .note-preview pre {
+            background-color: rgba(0, 0, 0, 0.05);
+            padding: 10px;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin-bottom: 15px;
+        }
+
+        .note-preview pre code {
+            background: none;
+            padding: 0;
+        }
+
+        .note-preview ul,
+        .note-preview ol {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        .note-preview blockquote {
+            border-left: 4px solid var(--primary-color);
+            padding-left: 15px;
+            margin: 15px 0;
+            color: #555;
+        }
+
+        [data-theme="dark"] .note-preview blockquote {
+            color: #aaa;
+        }
+
+        .browser-status {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 5px 15px;
+            background-color: var(--status-bar-bg);
+            border-top: 1px solid var(--border-color);
+            font-size: 12px;
+            color: #666;
+        }
+
+        [data-theme="dark"] .browser-status {
+            color: #aaa;
+        }
+
+        .status-left,
+        .status-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .status-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--secondary-color);
+        }
+
+        .status-indicator.saving {
+            background-color: var(--warning-color);
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.5;
+            }
+
+            100% {
+                opacity: 1;
+            }
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background-color: var(--browser-bg);
+            border-radius: 8px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 80%;
+            overflow-y: auto;
+            box-shadow: var(--shadow);
+        }
+
+        .modal-header {
+            padding: 15px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .modal-title {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            color: var(--text-color);
+            opacity: 0.7;
+        }
+
+        .modal-close:hover {
+            opacity: 1;
+        }
+
+        .modal-body {
+            padding: 15px;
+        }
+
+        .history-list {
+            list-style: none;
+        }
+
+        .history-item {
+            padding: 10px;
+            border-bottom: 1px solid var(--border-color);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .history-item:hover {
+            background-color: rgba(0, 0, 0, 0.05);
+        }
+
+        .history-date {
+            font-size: 12px;
+            color: #666;
+        }
+
+        [data-theme="dark"] .history-date {
+            color: #aaa;
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background-color: var(--browser-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            box-shadow: var(--shadow);
+            min-width: 150px;
+            z-index: 100;
+            display: none;
+        }
+
+        .dropdown-menu.active {
+            display: block;
+        }
+
+        .dropdown-item {
+            padding: 8px 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .dropdown-item:hover {
+            background-color: rgba(0, 0, 0, 0.05);
+        }
+
+        .dropdown-divider {
+            height: 1px;
+            background-color: var(--border-color);
+            margin: 5px 0;
+        }
+
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--browser-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            padding: 12px 15px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: transform 0.3s, opacity 0.3s;
+            z-index: 1000;
+        }
+
+        .notification.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .notification-icon {
+            font-size: 18px;
+        }
+
+        .notification.success .notification-icon {
+            color: var(--secondary-color);
+        }
+
+        .notification.error .notification-icon {
+            color: var(--danger-color);
+        }
+
+        .notification.info .notification-icon {
+            color: var(--primary-color);
+        }
+
+        @media (max-width: 768px) {
+            .browser-nav {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .address-bar {
+                width: 100%;
+            }
+
+            .note-toolbar {
+                overflow-x: auto;
+                scrollbar-width: none;
+            }
+
+            .note-toolbar::-webkit-scrollbar {
+                display: none;
+            }
+
+            .tool-group {
+                padding: 0 5px;
+            }
+
+            .note-editor-container {
+                flex-direction: column;
+            }
+
+            .note-preview {
+                border-left: none;
+                border-top: 1px solid var(--border-color);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="browser-container">
+        <!-- Browser Header -->
+        <div class="browser-header">
+            <div class="browser-controls">
+                <div class="browser-control close"></div>
+                <div class="browser-control minimize"></div>
+                <div class="browser-control maximize"></div>
+            </div>
+            <div class="browser-tabs">
+                <div class="browser-tab active">
+                    <i class="fas fa-sticky-note"></i>
+                    <span id="current-tab-title">Quick Note</span>
+                    <span class="tab-close"><a style="color: pink" href="https://fles.is-a.dev"><i
+                                class="fas fa-times"></i></span></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Browser Navigation -->
+        <div class="browser-nav">
+            <div class="nav-buttons">
+                <button class="nav-button" id="back-button" title="Back">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <button class="nav-button" id="forward-button" title="Forward">
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+                <button class="nav-button" id="refresh-button" title="Refresh">
+                    <i class="fas fa-sync-alt"></i>
+                </button>
+            </div>
+            <div class="address-bar">
+                <i class="fas fa-lock"></i>
+                <input type="text" id="address-bar" value="https://quicknote.app" readonly>
+            </div>
+        </div>
+
+        <!-- Browser Content -->
+        <div class="browser-content">
+            <!-- Note Toolbar -->
+            <div class="note-toolbar">
+                <div class="tool-group">
+                    <button class="tool-button" id="bold-button" title="Bold">
+                        <i class="fas fa-bold"></i>
+                    </button>
+                    <button class="tool-button" id="italic-button" title="Italic">
+                        <i class="fas fa-italic"></i>
+                    </button>
+                    <button class="tool-button" id="underline-button" title="Underline">
+                        <i class="fas fa-underline"></i>
+                    </button>
+                    <button class="tool-button" id="strikethrough-button" title="Strikethrough">
+                        <i class="fas fa-strikethrough"></i>
+                    </button>
+                </div>
+
+                <div class="tool-group">
+                    <button class="tool-button" id="h1-button" title="Heading 1">
+                        H1
+                    </button>
+                    <button class="tool-button" id="h2-button" title="Heading 2">
+                        H2
+                    </button>
+                    <button class="tool-button" id="h3-button" title="Heading 3">
+                        H3
+                    </button>
+                </div>
+
+                <div class="tool-group">
+                    <button class="tool-button" id="ul-button" title="Unordered List">
+                        <i class="fas fa-list-ul"></i>
+                    </button>
+                    <button class="tool-button" id="ol-button" title="Ordered List">
+                        <i class="fas fa-list-ol"></i>
+                    </button>
+                    <button class="tool-button" id="quote-button" title="Quote">
+                        <i class="fas fa-quote-left"></i>
+                    </button>
+                    <button class="tool-button" id="code-button" title="Code">
+                        <i class="fas fa-code"></i>
+                    </button>
+                </div>
+
+                <div class="tool-group">
+                    <button class="tool-button" id="link-button" title="Link">
+                        <i class="fas fa-link"></i>
+                    </button>
+                    <button class="tool-button" id="image-button" title="Image">
+                        <i class="fas fa-image"></i>
+                    </button>
+                </div>
+
+                <div class="tool-group">
+                    <button class="tool-button" id="preview-button" title="Toggle Preview">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                    <button class="tool-button" id="fullscreen-button" title="Fullscreen">
+                        <i class="fas fa-expand"></i>
+                    </button>
+                </div>
+                <h6>
+                    Scroll Here After Click This Button:
+                </h6>
+                <div class="tool-group">
+                    <div class="dropdown">
+                        <button class="tool-button" id="more-button" title="More Options">
+                            <i class="fas fa-ellipsis-v"></i>
+                        </button>
+                        <div class="dropdown-menu" id="more-dropdown">
+                            <div class="dropdown-item" id="save-button">
+                                <i class="fas fa-save"></i>
+                                <span>Save</span>
+                            </div>
+                            <div class="dropdown-item" id="export-button">
+                                <i class="fas fa-download"></i>
+                                <span>Export</span>
+                            </div>
+                            <div class="dropdown-item" id="import-button">
+                                <i class="fas fa-upload"></i>
+                                <span>Import</span>
+                            </div>
+                            <div class="dropdown-divider"></div>
+                            <div class="dropdown-item" id="history-button">
+                                <i class="fas fa-history"></i>
+                                <span>History</span>
+                            </div>
+                            <div class="dropdown-item" id="theme-button">
+                                <i class="fas fa-moon"></i>
+                                <span>Dark Mode</span>
+                            </div>
+                            <div class="dropdown-divider"></div>
+                            <div class="dropdown-item" id="clear-button">
+                                <i class="fas fa-trash"></i>
+                                <span>Clear</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="tool-button" id="share-button" title="Share!">
+                        <i class="fas fa-share-alt"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Note Title -->
+            <div class="note-title">
+                <input type="text" id="note-title" placeholder="Note Title" value="Quick Note">
+            </div>
+
+            <!-- Note Editor -->
+            <div class="note-editor-container">
+                <div class="note-editor">
+                    <textarea id="note-textarea" class="note-textarea" placeholder="Start typing here..."></textarea>
+                </div>
+                <div id="note-preview" class="note-preview"></div>
+            </div>
+        </div>
+
+        <!-- Browser Status Bar -->
+        <div class="browser-status">
+            <div class="status-left">
+                <div class="status-indicator" id="status-indicator"></div>
+                <span id="status-text">Ready</span>
+            </div>
+            <div class="status-right">
+                <span id="char-count">0 characters</span>
+                <span id="word-count">0 words</span>
+                <span id="line-count">1 line</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- History Modal -->
+    <div class="modal" id="history-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">Note History</div>
+                <button class="modal-close" id="history-modal-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <ul class="history-list" id="history-list">
+                    <!-- History items will be added here dynamically -->
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        <div class="notification-icon">
+            <i class="fas fa-check-circle"></i>
+        </div>
+        <div class="notification-message" id="notification-message">Notification message</div>
+    </div>
+
+    <!-- Hidden file input for import -->
+    <input type="file" id="import-file-input" accept=".txt,.md" style="display: none;">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/9.1.2/marked.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+
+    <script>
+        // DOM Elements
+        const noteTextarea = document.getElementById('note-textarea');
+        const noteTitle = document.getElementById('note-title');
+        const notePreview = document.getElementById('note-preview');
+        const addressBar = document.getElementById('address-bar');
+        const currentTabTitle = document.getElementById('current-tab-title');
+        const statusIndicator = document.getElementById('status-indicator');
+        const statusText = document.getElementById('status-text');
+        const charCount = document.getElementById('char-count');
+        const wordCount = document.getElementById('word-count');
+        const lineCount = document.getElementById('line-count');
+        const notification = document.getElementById('notification');
+        const notificationMessage = document.getElementById('notification-message');
+        const historyModal = document.getElementById('history-modal');
+        const historyList = document.getElementById('history-list');
+        const moreDropdown = document.getElementById('more-dropdown');
+        const importFileInput = document.getElementById('import-file-input');
+
+        // Constants
+        const STORAGE_KEY = 'quick_note';
+        const TITLE_KEY = 'quick_note_title';
+        const HISTORY_KEY = 'quick_note_history';
+        const THEME_KEY = 'quick_note_theme';
+
+        // State
+        let isPreviewMode = false;
+        let isDarkMode = localStorage.getItem(THEME_KEY) === 'dark';
+        let history = JSON.parse(localStorage.getItem(HISTORY_KEY)) || [];
+        let historyIndex = -1;
+        let autoSaveTimer;
+
+        // Initialize
+        function init() {
+            loadNote();
+            loadTheme();
+            updateStats();
+            setupEventListeners();
+            updatePreview();
+
+            // Update address bar with current URL
+            addressBar.value = window.location.href;
+
+            // Set initial tab title
+            currentTabTitle.textContent = noteTitle.value || 'Quick Note';
+
+            // Show notification if loaded from URL
+            if (location.hash.length > 1) {
+                showNotification('Note loaded from URL', 'info');
+            }
+        }
+
+        // Load note from localStorage or URL
+        function loadNote() {
+            if (location.hash.length > 1) {
+                try {
+                    const decoded = decodeURIComponent(atob(location.hash.substring(1)));
+                    const [title, content] = decoded.split('\n\n', 2);
+
+                    if (content) {
+                        noteTitle.value = title;
+                        noteTextarea.value = content;
+                        updateTabTitle();
+                    } else {
+                        noteTextarea.value = decoded;
+                    }
+
+                    statusText.textContent = 'Loaded from URL';
+                } catch (e) {
+                    console.error('Error loading note from URL:', e);
+                    noteTextarea.value = localStorage.getItem(STORAGE_KEY) || '';
+                    noteTitle.value = localStorage.getItem(TITLE_KEY) || 'Quick Note';
+                }
+            } else {
+                noteTextarea.value = localStorage.getItem(STORAGE_KEY) || '';
+                noteTitle.value = localStorage.getItem(TITLE_KEY) || 'Quick Note';
+            }
+        }
+
+        // Save note to localStorage
+        function saveNote(addToHistory = true) {
+            const content = noteTextarea.value;
+            const title = noteTitle.value;
+
+            localStorage.setItem(STORAGE_KEY, content);
+            localStorage.setItem(TITLE_KEY, title);
+
+            if (addToHistory && content) {
+                addToHistoryList(title, content);
+            }
+
+            statusText.textContent = 'Saved';
+            statusIndicator.classList.remove('saving');
+
+            return { title, content };
+        }
+
+        // Add note to history
+        function addToHistoryList(title, content) {
+            const now = new Date();
+            const historyItem = {
+                title: title || 'Untitled',
+                content: content,
+                date: now.toISOString()
+            };
+
+            // Add to beginning of history
+            history.unshift(historyItem);
+
+            // Limit history to 50 items
+            if (history.length > 50) {
+                history = history.slice(0, 50);
+            }
+
+            localStorage.setItem(HISTORY_KEY, JSON.stringify(history));
+        }
+
+        // Load theme
+        function loadTheme() {
+            if (isDarkMode) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                document.getElementById('theme-button').innerHTML = '<i class="fas fa-sun"></i><span>Light Mode</span>';
+            } else {
+                document.documentElement.removeAttribute('data-theme');
+                document.getElementById('theme-button').innerHTML = '<i class="fas fa-moon"></i><span>Dark Mode</span>';
+            }
+        }
+
+        // Toggle theme
+        function toggleTheme() {
+            isDarkMode = !isDarkMode;
+            localStorage.setItem(THEME_KEY, isDarkMode ? 'dark' : 'light');
+            loadTheme();
+        }
+
+        // Update statistics
+        function updateStats() {
+            const text = noteTextarea.value;
+            const chars = text.length;
+            const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+            const lines = text ? text.split('\n').length : 1;
+
+            charCount.textContent = `${chars} character${chars !== 1 ? 's' : ''}`;
+            wordCount.textContent = `${words} word${words !== 1 ? 's' : ''}`;
+            lineCount.textContent = `${lines} line${lines !== 1 ? 's' : ''}`;
+        }
+
+        // Update tab title
+        function updateTabTitle() {
+            const title = noteTitle.value || 'Quick Note';
+            currentTabTitle.textContent = title;
+            document.title = `${title} - Quick Note`;
+        }
+
+        // Update preview
+        function updatePreview() {
+            if (isPreviewMode) {
+                const markdown = noteTextarea.value;
+                const html = marked.parse(markdown);
+                notePreview.innerHTML = html;
+
+                // Highlight code blocks
+                Prism.highlightAllUnder(notePreview);
+            }
+        }
+
+        // Show notification
+        function showNotification(message, type = 'success') {
+            notificationMessage.textContent = message;
+            notification.className = `notification ${type} show`;
+
+            // Set icon based on type
+            const icon = notification.querySelector('.notification-icon i');
+            if (type === 'success') {
+                icon.className = 'fas fa-check-circle';
+            } else if (type === 'error') {
+                icon.className = 'fas fa-exclamation-circle';
+            } else if (type === 'info') {
+                icon.className = 'fas fa-info-circle';
+            }
+
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Show history modal
+        function showHistory() {
+            historyList.innerHTML = '';
+
+            if (history.length === 0) {
+                historyList.innerHTML = '<li class="history-item">No history yet</li>';
+            } else {
+                history.forEach((item, index) => {
+                    const date = new Date(item.date);
+                    const dateStr = date.toLocaleDateString() + ' ' + date.toLocaleTimeString();
+
+                    const li = document.createElement('li');
+                    li.className = 'history-item';
+                    li.innerHTML = `
+            <div>
+              <div>${item.title}</div>
+              <div class="history-date">${dateStr}</div>
+            </div>
+            <button class="tool-button" data-index="${index}">
+              <i class="fas fa-redo"></i>
+            </button>
+          `;
+
+                    li.querySelector('button').addEventListener('click', () => {
+                        loadHistoryItem(index);
+                    });
+
+                    historyList.appendChild(li);
+                });
+            }
+
+            historyModal.classList.add('active');
+        }
+
+        // Load history item
+        function loadHistoryItem(index) {
+            if (index >= 0 && index < history.length) {
+                const item = history[index];
+                noteTitle.value = item.title;
+                noteTextarea.value = item.content;
+                updateTabTitle();
+                updateStats();
+                updatePreview();
+                historyModal.classList.remove('active');
+                showNotification('History item loaded', 'info');
+            }
+        }
+
+        // Share note
+        function shareNote() {
+            const title = noteTitle.value || 'Quick Note';
+            const content = noteTextarea.value;
+            const combined = `${title}\n\n${content}`;
+            const encoded = btoa(encodeURIComponent(combined));
+            const url = `${location.origin}${location.pathname}#${encoded}`;
+
+            navigator.clipboard.writeText(url).then(() => {
+                showNotification('Link copied to clipboard', 'success');
+            }).catch(err => {
+                console.error('Failed to copy: ', err);
+                showNotification('Failed to copy link', 'error');
+            });
+        }
+
+        // Export note
+        function exportNote() {
+            const title = noteTitle.value || 'Quick Note';
+            const content = noteTextarea.value;
+            const blob = new Blob([content], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${title.replace(/[^a-z0-9]/gi, '_').toLowerCase()}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+
+            showNotification('Note exported', 'success');
+        }
+
+        // Import note
+        function importNote() {
+            importFileInput.click();
+        }
+
+        // Clear note
+        function clearNote() {
+            if (confirm('Are you sure you want to clear this note?')) {
+                noteTextarea.value = '';
+                noteTitle.value = 'Quick Note';
+                updateTabTitle();
+                updateStats();
+                updatePreview();
+                localStorage.removeItem(STORAGE_KEY);
+                localStorage.removeItem(TITLE_KEY);
+                location.hash = '';
+                showNotification('Note cleared', 'info');
+            }
+        }
+
+        // Toggle preview mode
+        function togglePreview() {
+            isPreviewMode = !isPreviewMode;
+            notePreview.classList.toggle('active', isPreviewMode);
+            document.getElementById('preview-button').classList.toggle('active', isPreviewMode);
+            updatePreview();
+        }
+
+        // Toggle fullscreen
+        function toggleFullscreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen();
+                document.getElementById('fullscreen-button').innerHTML = '<i class="fas fa-compress"></i>';
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                    document.getElementById('fullscreen-button').innerHTML = '<i class="fas fa-expand"></i>';
+                }
+            }
+        }
+
+        // Insert markdown at cursor position
+        function insertMarkdown(before, after = '') {
+            const start = noteTextarea.selectionStart;
+            const end = noteTextarea.selectionEnd;
+            const text = noteTextarea.value;
+            const selectedText = text.substring(start, end);
+
+            noteTextarea.value = text.substring(0, start) + before + selectedText + after + text.substring(end);
+            noteTextarea.focus();
+            noteTextarea.setSelectionRange(start + before.length, start + before.length + selectedText.length);
+
+            // Trigger input event to save
+            noteTextarea.dispatchEvent(new Event('input'));
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Auto-save on input
+            noteTextarea.addEventListener('input', () => {
+                updateStats();
+                updatePreview();
+
+                // Show saving indicator
+                statusText.textContent = 'Saving...';
+                statusIndicator.classList.add('saving');
+
+                // Clear existing timer
+                clearTimeout(autoSaveTimer);
+
+                // Set new timer
+                autoSaveTimer = setTimeout(() => {
+                    saveNote();
+                }, 1000);
+            });
+
+            // Update tab title on title change
+            noteTitle.addEventListener('input', () => {
+                updateTabTitle();
+                noteTextarea.dispatchEvent(new Event('input'));
+            });
+
+            // Browser controls
+            document.getElementById('back-button').addEventListener('click', () => {
+                window.history.back();
+            });
+
+            document.getElementById('forward-button').addEventListener('click', () => {
+                window.history.forward();
+            });
+
+            document.getElementById('refresh-button').addEventListener('click', () => {
+                location.reload();
+            });
+
+            // Formatting buttons
+            document.getElementById('bold-button').addEventListener('click', () => {
+                insertMarkdown('**', '**');
+            });
+
+            document.getElementById('italic-button').addEventListener('click', () => {
+                insertMarkdown('*', '*');
+            });
+
+            document.getElementById('underline-button').addEventListener('click', () => {
+                insertMarkdown('<u>', '</u>');
+            });
+
+            document.getElementById('strikethrough-button').addEventListener('click', () => {
+                insertMarkdown('~~', '~~');
+            });
+
+            document.getElementById('h1-button').addEventListener('click', () => {
+                insertMarkdown('# ');
+            });
+
+            document.getElementById('h2-button').addEventListener('click', () => {
+                insertMarkdown('## ');
+            });
+
+            document.getElementById('h3-button').addEventListener('click', () => {
+                insertMarkdown('### ');
+            });
+
+            document.getElementById('ul-button').addEventListener('click', () => {
+                insertMarkdown('- ');
+            });
+
+            document.getElementById('ol-button').addEventListener('click', () => {
+                insertMarkdown('1. ');
+            });
+
+            document.getElementById('quote-button').addEventListener('click', () => {
+                insertMarkdown('> ');
+            });
+
+            document.getElementById('code-button').addEventListener('click', () => {
+                insertMarkdown('`', '`');
+            });
+
+            document.getElementById('link-button').addEventListener('click', () => {
+                const url = prompt('Enter URL:');
+                if (url) {
+                    insertMarkdown('[', `](${url})`);
+                }
+            });
+
+            document.getElementById('image-button').addEventListener('click', () => {
+                const url = prompt('Enter image URL:');
+                if (url) {
+                    insertMarkdown('![', `](${url})`);
+                }
+            });
+
+            // View buttons
+            document.getElementById('preview-button').addEventListener('click', togglePreview);
+            document.getElementById('fullscreen-button').addEventListener('click', toggleFullscreen);
+
+            // More dropdown
+            document.getElementById('more-button').addEventListener('click', (e) => {
+                e.stopPropagation();
+                moreDropdown.classList.toggle('active');
+            });
+
+            // Close dropdown when clicking outside
+            document.addEventListener('click', () => {
+                moreDropdown.classList.remove('active');
+            });
+
+            // More options
+            document.getElementById('save-button').addEventListener('click', () => {
+                saveNote();
+                showNotification('Note saved', 'success');
+            });
+
+            document.getElementById('share-button').addEventListener('click', shareNote);
+            document.getElementById('export-button').addEventListener('click', exportNote);
+            document.getElementById('import-button').addEventListener('click', importNote);
+            document.getElementById('history-button').addEventListener('click', showHistory);
+            document.getElementById('theme-button').addEventListener('click', toggleTheme);
+            document.getElementById('clear-button').addEventListener('click', clearNote);
+
+            // History modal
+            document.getElementById('history-modal-close').addEventListener('click', () => {
+                historyModal.classList.remove('active');
+            });
+
+            historyModal.addEventListener('click', (e) => {
+                if (e.target === historyModal) {
+                    historyModal.classList.remove('active');
+                }
+            });
+
+            // File input
+            importFileInput.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        noteTextarea.value = e.target.result;
+                        updateStats();
+                        updatePreview();
+                        showNotification('File imported', 'success');
+                    };
+                    reader.readAsText(file);
+                }
+            });
+
+            // Browser controls
+            document.querySelector('.browser-control.close').addEventListener('click', () => {
+                if (confirm('Are you sure you want to close this tab?')) {
+                    window.close();
+                }
+            });
+
+            document.querySelector('.browser-control.minimize').addEventListener('click', () => {
+                showNotification('Minimize not supported in browser', 'info');
+            });
+
+            document.querySelector('.browser-control.maximize').addEventListener('click', () => {
+                toggleFullscreen();
+            });
+
+            // Keyboard shortcuts
+            document.addEventListener('keydown', (e) => {
+                // Ctrl/Cmd + S to save
+                if ((e.ctrlKey || e.metaKey) && e.key === 's') {
+                    e.preventDefault();
+                    saveNote();
+                    showNotification('Note saved', 'success');
+                }
+
+                // Ctrl/Cmd + P to toggle preview
+                if ((e.ctrlKey || e.metaKey) && e.key === 'p') {
+                    e.preventDefault();
+                    togglePreview();
+                }
+
+                // Ctrl/Cmd + E to export
+                if ((e.ctrlKey || e.metaKey) && e.key === 'e') {
+                    e.preventDefault();
+                    exportNote();
+                }
+
+                // Ctrl/Cmd + H to show history
+                if ((e.ctrlKey || e.metaKey) && e.key === 'h') {
+                    e.preventDefault();
+                    showHistory();
+                }
+
+                // Ctrl/Cmd + D to toggle dark mode
+                if ((e.ctrlKey || e.metaKey) && e.key === 'd') {
+                    e.preventDefault();
+                    toggleTheme();
+                }
+            });
+        }
+
+        // Initialize the app
+        init();
+    </script>
+</body>
+
+</html>

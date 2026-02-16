@@ -1,13 +1,639 @@
-<sub>ini project tasbih <button onclick="window.location.href='/projects/islam/alat/tasbih'">Pergi ke Tasbih</button>
-    <br> <br>ini project doa <button onclick="window.location.href='/projects/islam/alat/doa'">Pergi ke Amalan</button>
-    <br> <br>ini project quran <button onclick="window.location.href='/projects/islam/alat/quran'">Pergi ke
-        Quran</button>
-    <br> <br>ini project ibadah <button onclick="window.location.href='/projects/islam/alat/ibadah'">Pergi ke
-        Ibadah</button>
-    <br> <br>ini project zakat <button onclick="window.location.href='/projects/islam/alat/zakat'">Pergi ke
-        Zakat</button>
+<!DOCTYPE html>
+<html lang="id">
 
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-        stroke-linecap="round" stroke-linejoin="round">
-        <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
-    </svg>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Alat Islami - Workskull</title>
+
+    <!-- Import Font: Fredoka (UI/Heading) & Amiri (Serif/Islamic) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Fredoka:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* --- 1. CSS VARIABLES & RESET --- */
+        :root {
+            /* Palette Warna */
+            --primary-orange: #FF8C42;
+            --light-orange: #FFE0B2;
+            --soft-cream: #FFF8F0;
+            --deep-green: #2D6E4C;
+            --accent-gold: #FFC107;
+            --text-dark: #2C3E50;
+            --text-light: #546E7A;
+            --white: #FFFFFF;
+
+            /* Shadows & Borders */
+            --border-color: #2D6E4C;
+            --shadow-hard: 6px 6px 0px var(--border-color);
+            --shadow-hard-hover: 9px 9px 0px var(--border-color);
+            --shadow-soft: 0 4px 12px rgba(45, 110, 76, 0.1);
+            --radius-lg: 20px;
+            --radius-pill: 50px;
+
+            /* Typography */
+            --font-ui: 'Fredoka', sans-serif;
+            --font-display: 'Amiri', serif;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-ui);
+            background-color: var(--soft-cream);
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            /* Background Pattern Halus */
+            background-image: radial-gradient(var(--light-orange) 20%, transparent 20%);
+            background-size: 30px 30px;
+            cursor: none;
+            /* Sembunyikan kursor default asli */
+        }
+
+        /* Custom Selection Text */
+        ::selection {
+            background: var(--primary-orange);
+            color: white;
+        }
+
+        /* --- 2. CUSTOM CURSOR --- */
+        .cursor-dot,
+        .cursor-outline {
+            position: fixed;
+            top: 0;
+            left: 0;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            z-index: 9999;
+            pointer-events: none;
+            opacity: 0;
+            /* Hidden by default until JS loads */
+            transition: opacity 0.3s ease;
+        }
+
+        .cursor-dot {
+            width: 12px;
+            height: 12px;
+            background-color: var(--primary-orange);
+        }
+
+        .cursor-outline {
+            width: 40px;
+            height: 40px;
+            border: 2px solid var(--deep-green);
+            /* Transition diatur di CSS untuk ukuran, tapi posisi diatur di JS */
+            transition: width 0.2s, height 0.2s, background-color 0.2s, border-color 0.2s;
+        }
+
+        /* State saat hover elemen interaktif */
+        body.hovering .cursor-outline {
+            width: 70px;
+            height: 70px;
+            background-color: rgba(255, 140, 66, 0.15);
+            /* Orange transparan */
+            border-color: var(--primary-orange);
+        }
+
+        /* --- 3. LAYOUT & NAVIGATION --- */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+            width: 100%;
+            flex: 1;
+        }
+
+        /* Navigasi Sticky dengan efek Glass */
+        nav {
+            position: sticky;
+            top: 20px;
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+            margin-bottom: 4rem;
+        }
+
+        .nav-pill {
+            background: rgba(255, 255, 255, 0.85);
+            /* Transparansi untuk efek glass */
+            backdrop-filter: blur(8px);
+            padding: 0.8rem 2rem;
+            border-radius: var(--radius-pill);
+            border: 3px solid var(--border-color);
+            box-shadow: var(--shadow-soft);
+            display: flex;
+            gap: 1.5rem;
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s;
+            flex-wrap: wrap;
+            /* Agar teks panjang tidak pecah di mobile */
+            justify-content: center;
+        }
+
+        .nav-pill:hover {
+            transform: scale(1.02);
+            box-shadow: var(--shadow-hard);
+        }
+
+        .nav-pill a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 0.95rem;
+            position: relative;
+            padding: 0.25rem 0;
+        }
+
+        .nav-pill a::after {
+            content: '';
+            position: absolute;
+            width: 0%;
+            height: 3px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--primary-orange);
+            border-radius: 2px;
+            transition: width 0.3s ease;
+        }
+
+        .nav-pill a:hover::after {
+            width: 100%;
+        }
+
+        /* --- 4. HERO SECTION --- */
+        header {
+            text-align: center;
+            margin-bottom: 4rem;
+            position: relative;
+        }
+
+        .header-decoration {
+            width: 100px;
+            height: 100px;
+            background: var(--white);
+            border-radius: 50%;
+            /* Shadow bulan sabit */
+            box-shadow: -20px 20px 0 0 var(--primary-orange);
+            margin: 0 auto 1.5rem;
+            position: relative;
+            transform: rotate(-15deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .header-decoration::after {
+            content: '★';
+            font-size: 2rem;
+            color: var(--accent-gold);
+            text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.1);
+            animation: twinkle 3s infinite alternate;
+        }
+
+        h1 {
+            font-family: var(--font-display);
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            color: var(--deep-green);
+            background: var(--white);
+            display: inline-block;
+            padding: 0.5rem 2.5rem;
+            border-radius: var(--radius-pill);
+            border: 4px solid var(--border-color);
+            box-shadow: var(--shadow-hard);
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+            /* Sedikit rotasi untuk kesan playful */
+            transform: rotate(-1deg);
+        }
+
+        .subtitle {
+            font-size: 1.25rem;
+            color: var(--white);
+            font-weight: 600;
+            background-color: var(--primary-orange);
+            padding: 0.5rem 1.5rem;
+            border-radius: 12px;
+            display: inline-block;
+            border: 3px solid var(--border-color);
+            box-shadow: 4px 4px 0px var(--border-color);
+            transform: rotate(1deg);
+        }
+
+        /* --- 5. CARDS GRID --- */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            padding-bottom: 3rem;
+        }
+
+        .card {
+            background: var(--white);
+            border: 3px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem 2rem;
+            text-align: center;
+            position: relative;
+            box-shadow: var(--shadow-hard);
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hard-hover);
+            border-color: var(--deep-green);
+        }
+
+        /* Dekorasi Lengkung Atas Kartu */
+        .card::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background-color: var(--light-orange);
+            border-bottom: 3px solid var(--border-color);
+            border-radius: 50%;
+            z-index: 0;
+            transition: background-color 0.3s;
+        }
+
+        .card:hover::before {
+            background-color: var(--primary-orange);
+            /* Warna berubah saat hover */
+        }
+
+        .card-icon {
+            width: 100px;
+            height: 100px;
+            background-color: var(--white);
+            border: 4px solid var(--border-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+            font-size: 2.5rem;
+            box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.1);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .card:hover .card-icon {
+            transform: scale(1.15) rotate(-5deg);
+        }
+
+        .card h2 {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            color: var(--deep-green);
+            margin-bottom: 0.75rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card p {
+            font-size: 1.05rem;
+            line-height: 1.6;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 1;
+            flex-grow: 1;
+        }
+
+        /* --- 6. BUTTONS --- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--deep-green);
+            color: var(--white);
+            font-family: var(--font-ui);
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            padding: 0.8rem 2rem;
+            border-radius: var(--radius-pill);
+            border: 3px solid var(--border-color);
+            box-shadow: 4px 4px 0px var(--border-color);
+            transition: all 0.1s ease;
+            cursor: pointer;
+            /* Fallback jika kursor custom mati */
+            width: 100%;
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-orange);
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0px var(--border-color);
+        }
+
+        .btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 0px 0px 0px var(--border-color);
+        }
+
+        .btn span {
+            margin-left: 8px;
+            transition: margin 0.2s;
+            display: inline-block;
+        }
+
+        .btn:hover span {
+            margin-left: 14px;
+            transform: translateX(2px);
+        }
+
+        /* --- 7. ANIMATIONS & UTILS --- */
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px) rotate(-15deg);
+            }
+
+            50% {
+                transform: translateY(-12px) rotate(-15deg);
+            }
+        }
+
+        @keyframes twinkle {
+            0% {
+                opacity: 0.7;
+                transform: scale(0.9);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1.1);
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- 8. FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 3rem 1rem;
+            margin-top: auto;
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            color: var(--deep-green);
+            border-top: 4px solid var(--primary-orange);
+            background: var(--white);
+            position: relative;
+            z-index: 10;
+        }
+
+        footer a {
+            color: var(--primary-orange);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* --- RESPONSIVE MOBILE --- */
+        @media (max-width: 600px) {
+            .container {
+                padding: 1rem;
+            }
+
+            h1 {
+                font-size: 2rem;
+                padding: 0.5rem 1.5rem;
+            }
+
+            .header-decoration {
+                width: 70px;
+                height: 70px;
+                box-shadow: -12px 12px 0 0 var(--primary-orange);
+            }
+
+            .card {
+                padding: 2rem 1.5rem;
+            }
+
+            .nav-pill {
+                padding: 0.8rem 1rem;
+                gap: 1rem;
+                width: 95%;
+                flex-direction: row;
+                justify-content: center;
+            }
+
+            .nav-pill a {
+                font-size: 0.85rem;
+            }
+
+            /* Disable custom cursor logic for touch devices */
+            .cursor-dot,
+            .cursor-outline {
+                display: none;
+            }
+
+            body {
+                cursor: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Custom Cursor Elements -->
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+    <div class="container">
+
+        <!-- Navigasi -->
+        <nav class="reveal">
+            <div class="nav-pill">
+                <a href="/">Home (Projects)</a>
+                <a href="https://skenpat.pages.dev">Home (Skenpat)</a>
+                <a href="https://skenpat.pages.dev/inf">Privasi</a>
+                <a href="https://skenpat.pages.dev/feedback">Kontak</a>
+            </div>
+        </nav>
+
+        <!-- Header / Hero -->
+        <header class="reveal">
+            <div class="header-decoration"></div>
+            <h1>Islamic Tools Hub</h1>
+            <div class="subtitle">Koleksi Alat Ibadah Digital</div>
+        </header>
+
+        <!-- Grid Proyek -->
+        <main class="project-grid">
+
+            <!-- CARD 1: TASBIH -->
+            <article class="card reveal interactive-target">
+                <div class="card-icon" style="color: #FF8C42;">
+                    <svg width="50" height="50" viewBox="0 0 24 24" fill="currentColor"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="12" cy="6" r="4" stroke="#2D6E4C" stroke-width="2.5" fill="#FFE0B2" />
+                        <circle cx="12" cy="16" r="4" stroke="#2D6E4C" stroke-width="2.5" fill="#FFE0B2" />
+                        <line x1="12" y1="10" x2="12" y2="12" stroke="#2D6E4C" stroke-width="2.5" />
+                        <path d="M12 20V22M9 22H15" stroke="#2D6E4C" stroke-width="2.5" stroke-linecap="round" />
+                    </svg>
+                </div>
+                <h2>Digital Tasbih</h2>
+                <p>Alat digital untuk menghitung dzikir dengan mudah. Tampilan bersih, ringan, dan membantu fokus
+                    ibadah.</p>
+                <a href="./projects/islam/alat/tasbih" class="btn">
+                    Mulai Dzikir <span>➜</span>
+                </a>
+            </article>
+
+            <!-- CARD 2: SKENPAT MUSLIM -->
+            <article class="card reveal interactive-target" style="transition-delay: 100ms;">
+                <div class="card-icon" style="color: #2D6E4C;">
+                    <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" stroke="#2D6E4C" stroke-width="2.5" />
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" stroke="#2D6E4C"
+                            stroke-width="2.5" fill="#FFC107" />
+                        <path d="M12 6h5M12 10h5M12 14h5" stroke="#2D6E4C" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                </div>
+                <h2>Skenpat-Muslim</h2>
+                <p>Aplikasi lengkap berisi Jadwal Sholat akurat, Al-Qur'an digital, dan kumpulan doa harian harian.</p>
+                <a href="./projects/islam/alat/skenpat-muslim" class="btn">
+                    Buka Aplikasi <span>➜</span>
+                </a>
+            </article>
+
+            <!-- CARD 3: ZAKAT -->
+            <article class="card reveal interactive-target" style="transition-delay: 200ms;">
+                <div class="card-icon" style="color: #F39C12;">
+                    <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2v20M12 22a2 2 0 1 0 0-4 2 2 0 0 0 0 4z" stroke="#2D6E4C" stroke-width="2.5"
+                            fill="#FFE0B2" />
+                        <path d="M12 7l-4-5H3l4 5H2l3.5 6a2 2 0 0 0 3.5 0L12 7z" stroke="#2D6E4C" stroke-width="2.5"
+                            fill="#FFE0B2" />
+                        <path d="M12 7l4-5h5l-4 5h2l-3.5 6a2 2 0 0 1-3.5 0L12 7z" stroke="#2D6E4C" stroke-width="2.5"
+                            fill="#FFE0B2" />
+                    </svg>
+                </div>
+                <h2>Kalkulator Zakat</h2>
+                <p>Hitung Zakat Maal dan Fitrah dengan mudah. Membantu menentukan jumlah yang harus dikeluarkan.</p>
+                <a href="./projects/islam/alat/zakat" class="btn">
+                    Hitung Sekarang <span>➜</span>
+                </a>
+            </article>
+
+        </main>
+    </div>
+
+    <footer>
+        <p>&copy; <span id="year"></span> <a href="https://github.com/workskull">Workskull Projects</a>. All rights
+            reserved.</p>
+    </footer>
+
+    <script>
+        // 1. Update Tahun Copyright Otomatis
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // 2. Scroll Reveal Animation (Intersection Observer)
+        const revealElements = document.querySelectorAll('.reveal');
+
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, {
+            root: null,
+            threshold: 0.15,
+            rootMargin: "0px"
+        });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // 3. Custom Cursor Logic (Fixed & Cleaned)
+        const cursorDot = document.querySelector('.cursor-dot');
+        const cursorOutline = document.querySelector('.cursor-outline');
+        const interactiveElements = document.querySelectorAll('a, button, .card, .nav-pill');
+
+        // Fungsi untuk menggerakkan kursor
+        window.addEventListener("mousemove", function (e) {
+            const posX = e.clientX;
+            const posY = e.clientY;
+
+            // Dot mengikuti langsung (realtime)
+            cursorDot.style.left = `${posX}px`;
+            cursorDot.style.top = `${posY}px`;
+
+            // Outline mengikuti dengan animasi halus (lag)
+            cursorOutline.animate({
+                left: `${posX}px`,
+                top: `${posY}px`
+            }, { duration: 500, fill: "forwards" });
+        });
+
+        // Tambahkan efek hover menggunakan Class Toggle (Lebih efisien daripada manipulate style satu per satu)
+        interactiveElements.forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                document.body.classList.add('hovering');
+            });
+            el.addEventListener('mouseleave', () => {
+                document.body.classList.remove('hovering');
+            });
+        });
+
+        // Tampilkan kursor custom saat mouse masuk kembali ke window
+        document.addEventListener('mouseenter', () => {
+            cursorDot.style.opacity = '1';
+            cursorOutline.style.opacity = '1';
+        });
+
+        // Sembunyikan kursor custom saat mouse keluar layar
+        document.addEventListener('mouseleave', () => {
+            cursorDot.style.opacity = '0';
+            cursorOutline.style.opacity = '0';
+        });
+
+    </script>
+</body>
+
+</html>

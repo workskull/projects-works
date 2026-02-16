@@ -1,9 +1,27 @@
 [
     {
+        "title": "Workskull-Website",
+        "desc": "Landing Page untuk Workskull",
+        "tech": "HTML/CSS/JS",
+        "link": "https://workskull.pages.dev/"
+    },
+    {
+        "title": "Skenpat-People",
+        "desc": "Portal Digital Terpadu OSIS SMKN 4 Banjarmasin",
+        "tech": "HTML/CSS/JS",
+        "link": "https://skenpat.pages.dev/"
+    },
+    {
         "title": "Muslim-tools",
         "desc": "Alat belajar Islam, tersedia <a href='/projects/islam/alat/tasbih'><b>Tasbih</b></a> dan <a href='/projects/islam/alat/zakat'><b>Zakat</b></a>",
         "tech": "HTML/CSS/JS",
-        "link": "/projects/islam"
+        "link": "./projects/islam"
+    },
+    {
+        "title": "Berbagi - Quick Note",
+        "desc": "Aplikasi catatan cepat dengan tampilan browser",
+        "tech": "HTML/CSS/JS",
+        "link": "./projects/berbagi/note"
     },
     {
         "title": "GitDev Tools Web-App",
@@ -15,7 +33,7 @@
         "title": "Hafilist",
         "desc": "Pelacak Keuangan Pribadi dengan fitur pelacakan pengeluaran dan pemasukan, serta fitur pelacakan tabungan.",
         "tech": "HTML/CSS/JS",
-        "link": "/projects/hafilist"
+        "link": "./projects/mengatur/hafilist"
     },
     {
         "title": "",
