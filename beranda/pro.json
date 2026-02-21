@@ -15,13 +15,13 @@
         "title": "Green Generation | SMKN4BJM",
         "desc": "Portal Digital Terpadu dari Green Generation untuk Warga Skenpat.",
         "tech": "Projects | <i class='fa-solid fa-leaf'></i> | Green Generation",
-        "link": "https:/green.wasmer.app/"
+        "link": "https://green.wasmer.app/"
     },
     {
         "title": "Palang Merah Remaja | SMKN4BJM",
         "desc": "Portal Digital Terpadu dari Palang Merah Remaja untuk Warga Skenpat.",
         "tech": "Projects | <i class='fa-solid fa-heart'></i> | Palang Merah Remaja",
-        "link": "https:/p3k.kinsta.page/"
+        "link": "https://p3k.kinsta.page/"
     },
     {
         "title": "Muslim-tools",
@@ -106,5 +106,11 @@
         "desc": "Alat untuk memudahkan pembuatan markup steam.",
         "tech": "Projects | <i class='fa-brands fa-steam'></i> | Thio Saputra",
         "link": "../projects/steam"
+    },
+    {
+        "title": "Timestamp Converter | Alat Waktu Discord",
+        "desc": "Alat untuk memudahkan pembuatan timestamp discord.",
+        "tech": "Projects | <i class='fa-brands fa-discord'></i> | Thio Saputra",
+        "link": "../projects/time"
     }
 ]
