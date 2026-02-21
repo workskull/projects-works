@@ -66,6 +66,12 @@
         "link": "../projects/mengatur/hafilist"
     },
     {
+        "title": "Tabunk-Ku | Atur Rupiah",
+        "desc": "Aplikasi Web untuk menghitung uang rupiah.",
+        "tech": "Projects | <i class='fa-solid fa-scale-unbalanced-flip'></i> | Thio Saputra",
+        "link": "../projects/mengatur/tabungan"
+    },
+    {
         "title": "Izinnn | Atur Administrasi",
         "desc": "Aplikasi Web pemantau izin untuk rapat atau pertemuan.",
         "tech": "Projects | <i class='fa-solid fa-pray'></i> | Thio Saputra",
