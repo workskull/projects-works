@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AV Test Studio Pro - Professional Audio-Visual Testing</title>
+    <title>AV Test Studio - Professional Audio-Visual Testing</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         * {
@@ -98,7 +99,8 @@
             color: var(--success);
         }
 
-        .video-container, .visualizer-container {
+        .video-container,
+        .visualizer-container {
             position: relative;
             width: 100%;
             height: 350px;
@@ -158,9 +160,17 @@
         }
 
         @keyframes pulse {
-            0% { box-shadow: 0 0 0 0 rgba(247, 37, 133, 0.7); }
-            70% { box-shadow: 0 0 0 10px rgba(247, 37, 133, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(247, 37, 133, 0); }
+            0% {
+                box-shadow: 0 0 0 0 rgba(247, 37, 133, 0.7);
+            }
+
+            70% {
+                box-shadow: 0 0 0 10px rgba(247, 37, 133, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(247, 37, 133, 0);
+            }
         }
 
         #visualizer {
@@ -227,9 +237,17 @@
         }
 
         @keyframes recording-pulse {
-            0% { box-shadow: 0 0 0 0 rgba(247, 37, 133, 0.4); }
-            70% { box-shadow: 0 0 0 10px rgba(247, 37, 133, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(247, 37, 133, 0); }
+            0% {
+                box-shadow: 0 0 0 0 rgba(247, 37, 133, 0.4);
+            }
+
+            70% {
+                box-shadow: 0 0 0 10px rgba(247, 37, 133, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(247, 37, 133, 0);
+            }
         }
 
         .settings-group {
@@ -499,7 +517,7 @@
             .main-grid {
                 grid-template-columns: 1fr;
             }
-            
+
             .diagnostics-grid {
                 grid-template-columns: 1fr 1fr;
             }
@@ -509,15 +527,15 @@
             .header h1 {
                 font-size: 2.2rem;
             }
-            
+
             .controls {
                 grid-template-columns: repeat(2, 1fr);
             }
-            
+
             .diagnostics-grid {
                 grid-template-columns: 1fr;
             }
-            
+
             .status-bar {
                 flex-direction: column;
                 text-align: center;
@@ -528,13 +546,14 @@
             .controls {
                 grid-template-columns: 1fr;
             }
-            
+
             .btn {
                 min-height: 60px;
             }
         }
     </style>
 </head>
+
 <body>
     <div class="container">
         <div class="header">
@@ -546,7 +565,7 @@
             <!-- Camera Panel -->
             <div class="panel">
                 <h2><i class="fas fa-camera"></i> Camera Preview</h2>
-                
+
                 <div class="video-container">
                     <video id="webcam" autoplay muted playsinline></video>
                     <div class="placeholder" id="cameraPlaceholder">
@@ -667,7 +686,7 @@
             <!-- Audio Panel -->
             <div class="panel">
                 <h2><i class="fas fa-microphone"></i> Audio Preview & Visualizer</h2>
-                
+
                 <div class="visualizer-container">
                     <canvas id="visualizer"></canvas>
                     <div class="waveform-container" id="waveformContainer"></div>
@@ -811,796 +830,797 @@
                     </div>
                 </div>
                 <div class="recording-controls">
-    <div class="recording-timer" id="recordingTimer">00:00</div>
-    <button class="btn" id="runDiagnostics">
-        <i class="fas fa-vial"></i>
-        <span>Run Full Diagnostics</span>
-    </button>
-    <button class="btn" onclick="window.location.href='/cam/p.html'">
-        <i class="fas fa-shield-alt"></i>
-        <span>Privacy Policy</span>
-    </button>
-</div>
-        <div class="status-bar">
-            <div class="status-message" id="statusMessage">Ready to test your camera and microphone</div>
-            <div class="recording-indicator" id="globalRecordingIndicator">
-                <div class="recording-dot"></div>
-                <span>RECORDING</span>
+                    <div class="recording-timer" id="recordingTimer">00:00</div>
+                    <button class="btn" id="runDiagnostics">
+                        <i class="fas fa-vial"></i>
+                        <span>Run Full Diagnostics</span>
+                    </button>
+                    <button class="btn" onclick="window.location.href='/cam/p.html'">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Privacy Policy</span>
+                    </button>
+                </div>
+                <div class="status-bar">
+                    <div class="status-message" id="statusMessage">Ready to test your camera and microphone</div>
+                    <div class="recording-indicator" id="globalRecordingIndicator">
+                        <div class="recording-dot"></div>
+                        <span>RECORDING</span>
+                    </div>
+                </div>
             </div>
-        </div>
-    </div>
 
-    <script>
-        class AVTestStudioPro {
-            constructor() {
-                this.audioContext = null;
-                this.analyser = null;
-                this.microphone = null;
-                this.gainNode = null;
-                this.echoGainNode = null;
-                this.dataArray = null;
-                this.animationId = null;
-                this.stream = null;
-                this.videoStream = null;
-                this.echoEnabled = false;
-                this.noiseReductionEnabled = false;
-                this.currentCamera = null;
-                this.cameras = [];
-                this.microphones = [];
-                this.mediaRecorder = null;
-                this.recordedChunks = [];
-                this.isRecording = false;
-                this.recordingStartTime = null;
-                this.visualizerType = 'frequency'; // 'frequency' or 'waveform'
-                
-                this.initializeElements();
-                this.setupEventListeners();
-                this.setupCanvas();
-                this.enumerateDevices();
-                this.updateDiagnostics();
-                this.startDiagnosticsUpdate();
-            }
+            <script>
+                class AVTestStudioPro {
+                    constructor() {
+                        this.audioContext = null;
+                        this.analyser = null;
+                        this.microphone = null;
+                        this.gainNode = null;
+                        this.echoGainNode = null;
+                        this.dataArray = null;
+                        this.animationId = null;
+                        this.stream = null;
+                        this.videoStream = null;
+                        this.echoEnabled = false;
+                        this.noiseReductionEnabled = false;
+                        this.currentCamera = null;
+                        this.cameras = [];
+                        this.microphones = [];
+                        this.mediaRecorder = null;
+                        this.recordedChunks = [];
+                        this.isRecording = false;
+                        this.recordingStartTime = null;
+                        this.visualizerType = 'frequency'; // 'frequency' or 'waveform'
 
-            initializeElements() {
-                // Camera elements
-                this.webcam = document.getElementById('webcam');
-                this.cameraSelect = document.getElementById('cameraSelect');
-                this.startCameraBtn = document.getElementById('startCamera');
-                this.stopCameraBtn = document.getElementById('stopCamera');
-                this.switchCameraBtn = document.getElementById('switchCamera');
-                this.takeSnapshotBtn = document.getElementById('takeSnapshot');
-                this.startRecordingBtn = document.getElementById('startRecording');
-                this.stopRecordingBtn = document.getElementById('stopRecording');
-                this.qualitySlider = document.getElementById('qualitySlider');
-                this.qualityValue = document.getElementById('qualityValue');
-                this.zoomSlider = document.getElementById('zoomSlider');
-                this.zoomValue = document.getElementById('zoomValue');
-                this.recordingIndicator = document.getElementById('recordingIndicator');
-                this.cameraPlaceholder = document.getElementById('cameraPlaceholder');
-
-                // Audio elements
-                this.canvas = document.getElementById('visualizer');
-                this.ctx = this.canvas.getContext('2d');
-                this.waveformContainer = document.getElementById('waveformContainer');
-                this.audioPlaceholder = document.getElementById('audioPlaceholder');
-                this.micSelect = document.getElementById('micSelect');
-                this.startMicBtn = document.getElementById('startMic');
-                this.stopMicBtn = document.getElementById('stopMic');
-                this.toggleEchoBtn = document.getElementById('toggleEcho');
-                this.testToneBtn = document.getElementById('testTone');
-                this.toggleVisualizerBtn = document.getElementById('toggleVisualizer');
-                this.noiseReductionBtn = document.getElementById('noiseReduction');
-                this.micVolumeSlider = document.getElementById('micVolumeSlider');
-                this.micVolumeValue = document.getElementById('micVolumeValue');
-                this.echoVolumeSlider = document.getElementById('echoVolumeSlider');
-                this.echoVolumeValue = document.getElementById('echoVolumeValue');
-                this.sensitivitySlider = document.getElementById('sensitivitySlider');
-                this.sensitivityValue = document.getElementById('sensitivityValue');
-
-                // Status elements
-                this.statusMessage = document.getElementById('statusMessage');
-                this.globalRecordingIndicator = document.getElementById('globalRecordingIndicator');
-                this.recordingTimer = document.getElementById('recordingTimer');
-
-                // Diagnostics elements
-                this.batteryLevel = document.getElementById('batteryLevel');
-                this.memoryUsage = document.getElementById('memoryUsage');
-                this.networkSpeed = document.getElementById('networkSpeed');
-                this.cpuTemp = document.getElementById('cpuTemp');
-                this.runDiagnosticsBtn = document.getElementById('runDiagnostics');
-            }
-
-            setupEventListeners() {
-                // Camera events
-                this.startCameraBtn.addEventListener('click', () => this.startCamera());
-                this.stopCameraBtn.addEventListener('click', () => this.stopCamera());
-                this.switchCameraBtn.addEventListener('click', () => this.switchCamera());
-                this.takeSnapshotBtn.addEventListener('click', () => this.takeSnapshot());
-                this.startRecordingBtn.addEventListener('click', () => this.startRecording());
-                this.stopRecordingBtn.addEventListener('click', () => this.stopRecording());
-                this.qualitySlider.addEventListener('input', (e) => {
-                    this.qualityValue.textContent = e.target.value + '%';
-                });
-                this.zoomSlider.addEventListener('input', (e) => {
-                    this.zoomValue.textContent = e.target.value + '%';
-                    if (this.webcam) {
-                        this.webcam.style.transform = `scale(${e.target.value / 100})`;
+                        this.initializeElements();
+                        this.setupEventListeners();
+                        this.setupCanvas();
+                        this.enumerateDevices();
+                        this.updateDiagnostics();
+                        this.startDiagnosticsUpdate();
                     }
-                });
-                this.cameraSelect.addEventListener('change', (e) => {
-                    if (e.target.value) {
-                        this.currentCamera = e.target.value;
+
+                    initializeElements() {
+                        // Camera elements
+                        this.webcam = document.getElementById('webcam');
+                        this.cameraSelect = document.getElementById('cameraSelect');
+                        this.startCameraBtn = document.getElementById('startCamera');
+                        this.stopCameraBtn = document.getElementById('stopCamera');
+                        this.switchCameraBtn = document.getElementById('switchCamera');
+                        this.takeSnapshotBtn = document.getElementById('takeSnapshot');
+                        this.startRecordingBtn = document.getElementById('startRecording');
+                        this.stopRecordingBtn = document.getElementById('stopRecording');
+                        this.qualitySlider = document.getElementById('qualitySlider');
+                        this.qualityValue = document.getElementById('qualityValue');
+                        this.zoomSlider = document.getElementById('zoomSlider');
+                        this.zoomValue = document.getElementById('zoomValue');
+                        this.recordingIndicator = document.getElementById('recordingIndicator');
+                        this.cameraPlaceholder = document.getElementById('cameraPlaceholder');
+
+                        // Audio elements
+                        this.canvas = document.getElementById('visualizer');
+                        this.ctx = this.canvas.getContext('2d');
+                        this.waveformContainer = document.getElementById('waveformContainer');
+                        this.audioPlaceholder = document.getElementById('audioPlaceholder');
+                        this.micSelect = document.getElementById('micSelect');
+                        this.startMicBtn = document.getElementById('startMic');
+                        this.stopMicBtn = document.getElementById('stopMic');
+                        this.toggleEchoBtn = document.getElementById('toggleEcho');
+                        this.testToneBtn = document.getElementById('testTone');
+                        this.toggleVisualizerBtn = document.getElementById('toggleVisualizer');
+                        this.noiseReductionBtn = document.getElementById('noiseReduction');
+                        this.micVolumeSlider = document.getElementById('micVolumeSlider');
+                        this.micVolumeValue = document.getElementById('micVolumeValue');
+                        this.echoVolumeSlider = document.getElementById('echoVolumeSlider');
+                        this.echoVolumeValue = document.getElementById('echoVolumeValue');
+                        this.sensitivitySlider = document.getElementById('sensitivitySlider');
+                        this.sensitivityValue = document.getElementById('sensitivityValue');
+
+                        // Status elements
+                        this.statusMessage = document.getElementById('statusMessage');
+                        this.globalRecordingIndicator = document.getElementById('globalRecordingIndicator');
+                        this.recordingTimer = document.getElementById('recordingTimer');
+
+                        // Diagnostics elements
+                        this.batteryLevel = document.getElementById('batteryLevel');
+                        this.memoryUsage = document.getElementById('memoryUsage');
+                        this.networkSpeed = document.getElementById('networkSpeed');
+                        this.cpuTemp = document.getElementById('cpuTemp');
+                        this.runDiagnosticsBtn = document.getElementById('runDiagnostics');
+                    }
+
+                    setupEventListeners() {
+                        // Camera events
+                        this.startCameraBtn.addEventListener('click', () => this.startCamera());
+                        this.stopCameraBtn.addEventListener('click', () => this.stopCamera());
+                        this.switchCameraBtn.addEventListener('click', () => this.switchCamera());
+                        this.takeSnapshotBtn.addEventListener('click', () => this.takeSnapshot());
+                        this.startRecordingBtn.addEventListener('click', () => this.startRecording());
+                        this.stopRecordingBtn.addEventListener('click', () => this.stopRecording());
+                        this.qualitySlider.addEventListener('input', (e) => {
+                            this.qualityValue.textContent = e.target.value + '%';
+                        });
+                        this.zoomSlider.addEventListener('input', (e) => {
+                            this.zoomValue.textContent = e.target.value + '%';
+                            if (this.webcam) {
+                                this.webcam.style.transform = `scale(${e.target.value / 100})`;
+                            }
+                        });
+                        this.cameraSelect.addEventListener('change', (e) => {
+                            if (e.target.value) {
+                                this.currentCamera = e.target.value;
+                                if (this.videoStream) {
+                                    this.stopCamera();
+                                    this.startCamera();
+                                }
+                            }
+                        });
+
+                        // Audio events
+                        this.startMicBtn.addEventListener('click', () => this.startMicrophone());
+                        this.stopMicBtn.addEventListener('click', () => this.stopMicrophone());
+                        this.toggleEchoBtn.addEventListener('click', () => this.toggleEcho());
+                        this.testToneBtn.addEventListener('click', () => this.playTestTone());
+                        this.toggleVisualizerBtn.addEventListener('click', () => this.toggleVisualizer());
+                        this.noiseReductionBtn.addEventListener('click', () => this.toggleNoiseReduction());
+                        this.micVolumeSlider.addEventListener('input', (e) => {
+                            this.micVolumeValue.textContent = e.target.value + '%';
+                            if (this.gainNode) {
+                                this.gainNode.gain.value = e.target.value / 100;
+                            }
+                        });
+                        this.echoVolumeSlider.addEventListener('input', (e) => {
+                            this.echoVolumeValue.textContent = e.target.value + '%';
+                            if (this.echoGainNode) {
+                                this.echoGainNode.gain.value = e.target.value / 100;
+                            }
+                        });
+                        this.sensitivitySlider.addEventListener('input', (e) => {
+                            this.sensitivityValue.textContent = e.target.value + '%';
+                        });
+                        this.micSelect.addEventListener('change', (e) => {
+                            if (e.target.value && this.stream) {
+                                this.stopMicrophone();
+                                this.startMicrophone();
+                            }
+                        });
+
+                        // Diagnostics
+                        this.runDiagnosticsBtn.addEventListener('click', () => this.runFullDiagnostics());
+                    }
+
+                    setupCanvas() {
+                        const resizeCanvas = () => {
+                            const container = this.canvas.parentElement;
+                            this.canvas.width = container.clientWidth;
+                            this.canvas.height = container.clientHeight;
+                        };
+
+                        resizeCanvas();
+                        window.addEventListener('resize', resizeCanvas);
+                    }
+
+                    async enumerateDevices() {
+                        try {
+                            const devices = await navigator.mediaDevices.enumerateDevices();
+
+                            this.cameras = devices.filter(device => device.kind === 'videoinput');
+                            this.microphones = devices.filter(device => device.kind === 'audioinput');
+
+                            // Populate camera select
+                            this.cameraSelect.innerHTML = '<option value="">Select Camera...</option>';
+                            this.cameras.forEach((camera, index) => {
+                                const option = document.createElement('option');
+                                option.value = camera.deviceId;
+                                option.textContent = camera.label || `Camera ${index + 1}`;
+                                this.cameraSelect.appendChild(option);
+                            });
+
+                            // Populate microphone select
+                            this.micSelect.innerHTML = '<option value="">Select Microphone...</option>';
+                            this.microphones.forEach((mic, index) => {
+                                const option = document.createElement('option');
+                                option.value = mic.deviceId;
+                                option.textContent = mic.label || `Microphone ${index + 1}`;
+                                this.micSelect.appendChild(option);
+                            });
+
+                            this.updateStatus('Devices enumerated successfully');
+                        } catch (error) {
+                            console.error('Error enumerating devices:', error);
+                            this.updateStatus('Error enumerating devices');
+                        }
+                    }
+
+                    async startCamera() {
+                        try {
+                            const constraints = {
+                                video: {
+                                    deviceId: this.currentCamera ? { exact: this.currentCamera } : undefined,
+                                    width: { ideal: 1280 },
+                                    height: { ideal: 720 },
+                                    frameRate: { ideal: 30 }
+                                }
+                            };
+
+                            this.videoStream = await navigator.mediaDevices.getUserMedia(constraints);
+                            this.webcam.srcObject = this.videoStream;
+                            this.webcam.style.display = 'block';
+                            this.cameraPlaceholder.style.display = 'none';
+
+                            this.recordingIndicator.classList.add('active');
+                            this.startCameraBtn.classList.add('active');
+
+                            this.updateCameraInfo();
+                            this.updateTestResult('cameraAccess', 'success', 'Granted');
+                            this.updateTestResult('videoStream', 'success', 'Active');
+
+                            this.updateStatus('Camera started successfully');
+                            document.getElementById('cameraStatus').textContent = 'Active';
+
+                            // Start FPS monitoring
+                            this.startFPSMonitoring();
+
+                        } catch (error) {
+                            console.error('Error starting camera:', error);
+                            this.updateTestResult('cameraAccess', 'error', 'Denied');
+                            this.updateStatus('Error accessing camera: ' + error.message);
+                        }
+                    }
+
+                    stopCamera() {
+                        if (this.videoStream) {
+                            this.videoStream.getTracks().forEach(track => track.stop());
+                            this.videoStream = null;
+                            this.webcam.srcObject = null;
+                        }
+
+                        this.recordingIndicator.classList.remove('active');
+                        this.startCameraBtn.classList.remove('active');
+                        this.webcam.style.display = 'none';
+                        this.cameraPlaceholder.style.display = 'block';
+
+                        document.getElementById('cameraStatus').textContent = 'Inactive';
+                        document.getElementById('resolution').textContent = '-';
+                        document.getElementById('fps').textContent = '-';
+                        document.getElementById('cameraDevice').textContent = '-';
+
+                        this.updateStatus('Camera stopped');
+                    }
+
+                    async switchCamera() {
+                        if (this.cameras.length < 2) {
+                            this.updateStatus('Only one camera available');
+                            return;
+                        }
+
+                        const currentIndex = this.cameras.findIndex(cam => cam.deviceId === this.currentCamera);
+                        const nextIndex = (currentIndex + 1) % this.cameras.length;
+                        this.currentCamera = this.cameras[nextIndex].deviceId;
+                        this.cameraSelect.value = this.currentCamera;
+
                         if (this.videoStream) {
                             this.stopCamera();
                             this.startCamera();
                         }
                     }
-                });
 
-                // Audio events
-                this.startMicBtn.addEventListener('click', () => this.startMicrophone());
-                this.stopMicBtn.addEventListener('click', () => this.stopMicrophone());
-                this.toggleEchoBtn.addEventListener('click', () => this.toggleEcho());
-                this.testToneBtn.addEventListener('click', () => this.playTestTone());
-                this.toggleVisualizerBtn.addEventListener('click', () => this.toggleVisualizer());
-                this.noiseReductionBtn.addEventListener('click', () => this.toggleNoiseReduction());
-                this.micVolumeSlider.addEventListener('input', (e) => {
-                    this.micVolumeValue.textContent = e.target.value + '%';
-                    if (this.gainNode) {
-                        this.gainNode.gain.value = e.target.value / 100;
-                    }
-                });
-                this.echoVolumeSlider.addEventListener('input', (e) => {
-                    this.echoVolumeValue.textContent = e.target.value + '%';
-                    if (this.echoGainNode) {
-                        this.echoGainNode.gain.value = e.target.value / 100;
-                    }
-                });
-                this.sensitivitySlider.addEventListener('input', (e) => {
-                    this.sensitivityValue.textContent = e.target.value + '%';
-                });
-                this.micSelect.addEventListener('change', (e) => {
-                    if (e.target.value && this.stream) {
-                        this.stopMicrophone();
-                        this.startMicrophone();
-                    }
-                });
-
-                // Diagnostics
-                this.runDiagnosticsBtn.addEventListener('click', () => this.runFullDiagnostics());
-            }
-
-            setupCanvas() {
-                const resizeCanvas = () => {
-                    const container = this.canvas.parentElement;
-                    this.canvas.width = container.clientWidth;
-                    this.canvas.height = container.clientHeight;
-                };
-                
-                resizeCanvas();
-                window.addEventListener('resize', resizeCanvas);
-            }
-
-            async enumerateDevices() {
-                try {
-                    const devices = await navigator.mediaDevices.enumerateDevices();
-                    
-                    this.cameras = devices.filter(device => device.kind === 'videoinput');
-                    this.microphones = devices.filter(device => device.kind === 'audioinput');
-                    
-                    // Populate camera select
-                    this.cameraSelect.innerHTML = '<option value="">Select Camera...</option>';
-                    this.cameras.forEach((camera, index) => {
-                        const option = document.createElement('option');
-                        option.value = camera.deviceId;
-                        option.textContent = camera.label || `Camera ${index + 1}`;
-                        this.cameraSelect.appendChild(option);
-                    });
-                    
-                    // Populate microphone select
-                    this.micSelect.innerHTML = '<option value="">Select Microphone...</option>';
-                    this.microphones.forEach((mic, index) => {
-                        const option = document.createElement('option');
-                        option.value = mic.deviceId;
-                        option.textContent = mic.label || `Microphone ${index + 1}`;
-                        this.micSelect.appendChild(option);
-                    });
-                    
-                    this.updateStatus('Devices enumerated successfully');
-                } catch (error) {
-                    console.error('Error enumerating devices:', error);
-                    this.updateStatus('Error enumerating devices');
-                }
-            }
-
-            async startCamera() {
-                try {
-                    const constraints = {
-                        video: {
-                            deviceId: this.currentCamera ? { exact: this.currentCamera } : undefined,
-                            width: { ideal: 1280 },
-                            height: { ideal: 720 },
-                            frameRate: { ideal: 30 }
+                    takeSnapshot() {
+                        if (!this.videoStream) {
+                            this.updateStatus('Camera not active');
+                            return;
                         }
-                    };
-                    
-                    this.videoStream = await navigator.mediaDevices.getUserMedia(constraints);
-                    this.webcam.srcObject = this.videoStream;
-                    this.webcam.style.display = 'block';
-                    this.cameraPlaceholder.style.display = 'none';
-                    
-                    this.recordingIndicator.classList.add('active');
-                    this.startCameraBtn.classList.add('active');
-                    
-                    this.updateCameraInfo();
-                    this.updateTestResult('cameraAccess', 'success', 'Granted');
-                    this.updateTestResult('videoStream', 'success', 'Active');
-                    
-                    this.updateStatus('Camera started successfully');
-                    document.getElementById('cameraStatus').textContent = 'Active';
-                    
-                    // Start FPS monitoring
-                    this.startFPSMonitoring();
-                    
-                } catch (error) {
-                    console.error('Error starting camera:', error);
-                    this.updateTestResult('cameraAccess', 'error', 'Denied');
-                    this.updateStatus('Error accessing camera: ' + error.message);
-                }
-            }
 
-            stopCamera() {
-                if (this.videoStream) {
-                    this.videoStream.getTracks().forEach(track => track.stop());
-                    this.videoStream = null;
-                    this.webcam.srcObject = null;
-                }
-                
-                this.recordingIndicator.classList.remove('active');
-                this.startCameraBtn.classList.remove('active');
-                this.webcam.style.display = 'none';
-                this.cameraPlaceholder.style.display = 'block';
-                
-                document.getElementById('cameraStatus').textContent = 'Inactive';
-                document.getElementById('resolution').textContent = '-';
-                document.getElementById('fps').textContent = '-';
-                document.getElementById('cameraDevice').textContent = '-';
-                
-                this.updateStatus('Camera stopped');
-            }
+                        const canvas = document.createElement('canvas');
+                        canvas.width = this.webcam.videoWidth;
+                        canvas.height = this.webcam.videoHeight;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(this.webcam, 0, 0);
 
-            async switchCamera() {
-                if (this.cameras.length < 2) {
-                    this.updateStatus('Only one camera available');
-                    return;
-                }
-                
-                const currentIndex = this.cameras.findIndex(cam => cam.deviceId === this.currentCamera);
-                const nextIndex = (currentIndex + 1) % this.cameras.length;
-                this.currentCamera = this.cameras[nextIndex].deviceId;
-                this.cameraSelect.value = this.currentCamera;
-                
-                if (this.videoStream) {
-                    this.stopCamera();
-                    this.startCamera();
-                }
-            }
+                        // Download snapshot
+                        const link = document.createElement('a');
+                        link.download = `snapshot_${new Date().getTime()}.png`;
+                        link.href = canvas.toDataURL();
+                        link.click();
 
-            takeSnapshot() {
-                if (!this.videoStream) {
-                    this.updateStatus('Camera not active');
-                    return;
-                }
-                
-                const canvas = document.createElement('canvas');
-                canvas.width = this.webcam.videoWidth;
-                canvas.height = this.webcam.videoHeight;
-                const ctx = canvas.getContext('2d');
-                ctx.drawImage(this.webcam, 0, 0);
-                
-                // Download snapshot
-                const link = document.createElement('a');
-                link.download = `snapshot_${new Date().getTime()}.png`;
-                link.href = canvas.toDataURL();
-                link.click();
-                
-                this.updateStatus('Snapshot saved');
-            }
-
-            async startRecording() {
-                if (!this.videoStream && !this.stream) {
-                    this.updateStatus('Start camera or microphone first');
-                    return;
-                }
-                
-                try {
-                    // Combine audio and video streams if both are active
-                    let combinedStream = null;
-                    if (this.videoStream && this.stream) {
-                        combinedStream = new MediaStream([
-                            ...this.videoStream.getTracks(),
-                            ...this.stream.getTracks()
-                        ]);
-                    } else if (this.videoStream) {
-                        combinedStream = this.videoStream;
-                    } else if (this.stream) {
-                        combinedStream = this.stream;
+                        this.updateStatus('Snapshot saved');
                     }
-                    
-                    if (!combinedStream) {
-                        this.updateStatus('No active streams to record');
-                        return;
-                    }
-                    
-                    this.mediaRecorder = new MediaRecorder(combinedStream, {
-                        mimeType: 'video/webm;codecs=vp9,opus'
-                    });
-                    
-                    this.recordedChunks = [];
-                    this.mediaRecorder.ondataavailable = (event) => {
-                        if (event.data.size > 0) {
-                            this.recordedChunks.push(event.data);
+
+                    async startRecording() {
+                        if (!this.videoStream && !this.stream) {
+                            this.updateStatus('Start camera or microphone first');
+                            return;
                         }
-                    };
-                    
-                    this.mediaRecorder.onstop = () => {
-                        const blob = new Blob(this.recordedChunks, { type: 'video/webm' });
-                        const url = URL.createObjectURL(blob);
-                        
-                        const a = document.createElement('a');
-                        a.href = url;
-                        a.download = `recording_${new Date().getTime()}.webm`;
-                        document.body.appendChild(a);
-                        a.click();
-                        setTimeout(() => {
-                            document.body.removeChild(a);
-                            window.URL.revokeObjectURL(url);
-                        }, 100);
-                        
-                        this.isRecording = false;
-                        this.globalRecordingIndicator.style.display = 'none';
-                        this.startRecordingBtn.classList.remove('recording');
-                        this.recordingTimer.classList.remove('active');
-                        this.updateStatus('Recording saved');
-                    };
-                    
-                    this.mediaRecorder.start();
-                    this.isRecording = true;
-                    this.recordingStartTime = Date.now();
-                    this.globalRecordingIndicator.style.display = 'flex';
-                    this.startRecordingBtn.classList.add('recording');
-                    this.recordingTimer.classList.add('active');
-                    this.updateRecordingTimer();
-                    
-                    this.updateStatus('Recording started');
-                } catch (error) {
-                    console.error('Error starting recording:', error);
-                    this.updateStatus('Error starting recording: ' + error.message);
-                }
-            }
 
-            stopRecording() {
-                if (this.mediaRecorder && this.isRecording) {
-                    this.mediaRecorder.stop();
-                    this.isRecording = false;
-                }
-            }
+                        try {
+                            // Combine audio and video streams if both are active
+                            let combinedStream = null;
+                            if (this.videoStream && this.stream) {
+                                combinedStream = new MediaStream([
+                                    ...this.videoStream.getTracks(),
+                                    ...this.stream.getTracks()
+                                ]);
+                            } else if (this.videoStream) {
+                                combinedStream = this.videoStream;
+                            } else if (this.stream) {
+                                combinedStream = this.stream;
+                            }
 
-            updateRecordingTimer() {
-                if (!this.isRecording) return;
-                
-                const elapsed = Date.now() - this.recordingStartTime;
-                const minutes = Math.floor(elapsed / 60000);
-                const seconds = Math.floor((elapsed % 60000) / 1000);
-                this.recordingTimer.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
-                
-                setTimeout(() => this.updateRecordingTimer(), 1000);
-            }
+                            if (!combinedStream) {
+                                this.updateStatus('No active streams to record');
+                                return;
+                            }
 
-            async startMicrophone() {
-                try {
-                    this.audioContext = new (window.AudioContext || window.webkitAudioContext)();
-                    
-                    const constraints = {
-                        audio: {
-                            deviceId: this.micSelect.value ? { exact: this.micSelect.value } : undefined,
-                            echoCancellation: this.noiseReductionEnabled,
-                            noiseSuppression: this.noiseReductionEnabled,
-                            autoGainControl: true,
-                            sampleRate: 44100
+                            this.mediaRecorder = new MediaRecorder(combinedStream, {
+                                mimeType: 'video/webm;codecs=vp9,opus'
+                            });
+
+                            this.recordedChunks = [];
+                            this.mediaRecorder.ondataavailable = (event) => {
+                                if (event.data.size > 0) {
+                                    this.recordedChunks.push(event.data);
+                                }
+                            };
+
+                            this.mediaRecorder.onstop = () => {
+                                const blob = new Blob(this.recordedChunks, { type: 'video/webm' });
+                                const url = URL.createObjectURL(blob);
+
+                                const a = document.createElement('a');
+                                a.href = url;
+                                a.download = `recording_${new Date().getTime()}.webm`;
+                                document.body.appendChild(a);
+                                a.click();
+                                setTimeout(() => {
+                                    document.body.removeChild(a);
+                                    window.URL.revokeObjectURL(url);
+                                }, 100);
+
+                                this.isRecording = false;
+                                this.globalRecordingIndicator.style.display = 'none';
+                                this.startRecordingBtn.classList.remove('recording');
+                                this.recordingTimer.classList.remove('active');
+                                this.updateStatus('Recording saved');
+                            };
+
+                            this.mediaRecorder.start();
+                            this.isRecording = true;
+                            this.recordingStartTime = Date.now();
+                            this.globalRecordingIndicator.style.display = 'flex';
+                            this.startRecordingBtn.classList.add('recording');
+                            this.recordingTimer.classList.add('active');
+                            this.updateRecordingTimer();
+
+                            this.updateStatus('Recording started');
+                        } catch (error) {
+                            console.error('Error starting recording:', error);
+                            this.updateStatus('Error starting recording: ' + error.message);
                         }
-                    };
-                    
-                    this.stream = await navigator.mediaDevices.getUserMedia(constraints);
-                    
-                    // Create audio nodes
-                    this.microphone = this.audioContext.createMediaStreamSource(this.stream);
-                    this.analyser = this.audioContext.createAnalyser();
-                    this.gainNode = this.audioContext.createGain();
-                    this.echoGainNode = this.audioContext.createGain();
-                    
-                    // Configure analyser
-                    this.analyser.fftSize = 256;
-                    this.analyser.smoothingTimeConstant = 0.8;
-                    this.dataArray = new Uint8Array(this.analyser.frequencyBinCount);
-                    
-                    // Set initial volumes
-                    this.gainNode.gain.value = this.micVolumeSlider.value / 100;
-                    this.echoGainNode.gain.value = this.echoVolumeSlider.value / 100;
-                    
-                    // Connect nodes
-                    this.microphone.connect(this.analyser);
-                    this.microphone.connect(this.gainNode);
-                    
-                    if (this.echoEnabled) {
-                        this.gainNode.connect(this.echoGainNode);
-                        this.echoGainNode.connect(this.audioContext.destination);
                     }
-                    
-                    this.startMicBtn.classList.add('active');
-                    this.audioPlaceholder.style.display = 'none';
-                    this.canvas.style.display = 'block';
-                    this.waveformContainer.style.display = 'none';
-                    this.startVisualization();
-                    
-                    this.updateTestResult('micAccess', 'success', 'Granted');
-                    this.updateTestResult('audioStream', 'success', 'Active');
-                    
-                    this.updateStatus('Microphone started successfully');
-                    document.getElementById('micStatus').textContent = 'Active';
-                    
-                    // Get microphone info
-                    const track = this.stream.getAudioTracks()[0];
-                    document.getElementById('micDevice').textContent = track.label || 'Unknown';
-                    
-                } catch (error) {
-                    console.error('Error starting microphone:', error);
-                    this.updateTestResult('micAccess', 'error', 'Denied');
-                    this.updateStatus('Error accessing microphone: ' + error.message);
-                }
-            }
 
-            stopMicrophone() {
-                if (this.animationId) {
-                    cancelAnimationFrame(this.animationId);
-                    this.animationId = null;
-                }
-                
-                if (this.stream) {
-                    this.stream.getTracks().forEach(track => track.stop());
-                    this.stream = null;
-                }
-                
-                if (this.audioContext) {
-                    this.audioContext.close();
-                    this.audioContext = null;
-                }
-                
-                this.microphone = null;
-                this.analyser = null;
-                this.gainNode = null;
-                this.echoGainNode = null;
-                
-                this.startMicBtn.classList.remove('active');
-                this.clearCanvas();
-                this.audioPlaceholder.style.display = 'block';
-                this.canvas.style.display = 'none';
-                this.waveformContainer.style.display = 'none';
-                
-                document.getElementById('micStatus').textContent = 'Inactive';
-                document.getElementById('inputLevel').textContent = '-';
-                document.getElementById('frequency').textContent = '-';
-                
-                this.updateStatus('Microphone stopped');
-            }
-
-            toggleEcho() {
-                this.echoEnabled = !this.echoEnabled;
-                this.toggleEchoBtn.innerHTML = `<i class="fas fa-volume-up"></i><span>Echo: ${this.echoEnabled ? 'ON' : 'OFF'}</span>`;
-                document.getElementById('echoStatus').textContent = this.echoEnabled ? 'ON' : 'OFF';
-                
-                if (this.echoEnabled && this.gainNode && this.echoGainNode) {
-                    this.gainNode.connect(this.echoGainNode);
-                    this.echoGainNode.connect(this.audioContext.destination);
-                    this.updateTestResult('echoStatus', 'success', 'Working');
-                } else if (this.gainNode && this.echoGainNode) {
-                    this.gainNode.disconnect(this.echoGainNode);
-                    this.echoGainNode.disconnect(this.audioContext.destination);
-                }
-                
-                this.updateStatus(`Echo ${this.echoEnabled ? 'enabled' : 'disabled'}`);
-            }
-
-            toggleNoiseReduction() {
-                this.noiseReductionEnabled = !this.noiseReductionEnabled;
-                this.noiseReductionBtn.classList.toggle('active', this.noiseReductionEnabled);
-                this.noiseReductionBtn.innerHTML = `<i class="fas fa-volume-mute"></i><span>${this.noiseReductionEnabled ? 'Noise Reduction: ON' : 'Noise Reduction'}</span>`;
-                
-                if (this.stream) {
-                    this.stopMicrophone();
-                    this.startMicrophone();
-                }
-            }
-
-            toggleVisualizer() {
-                this.visualizerType = this.visualizerType === 'frequency' ? 'waveform' : 'frequency';
-                this.toggleVisualizerBtn.innerHTML = `<i class="fas fa-${this.visualizerType === 'frequency' ? 'wave-square' : 'chart-bar'}"></i><span>${this.visualizerType === 'frequency' ? 'Waveform' : 'Frequency'}</span>`;
-                
-                if (this.visualizerType === 'waveform') {
-                    this.canvas.style.display = 'none';
-                    this.waveformContainer.style.display = 'block';
-                } else {
-                    this.canvas.style.display = 'block';
-                    this.waveformContainer.style.display = 'none';
-                }
-            }
-
-            playTestTone() {
-                if (!this.audioContext) {
-                    this.audioContext = new (window.AudioContext || window.webkitAudioContext)();
-                }
-                
-                const oscillator = this.audioContext.createOscillator();
-                const gainNode = this.audioContext.createGain();
-                
-                oscillator.connect(gainNode);
-                gainNode.connect(this.audioContext.destination);
-                
-                oscillator.frequency.value = 440; // A4 note
-                oscillator.type = 'sine';
-                
-                gainNode.gain.setValueAtTime(0.3, this.audioContext.currentTime);
-                gainNode.gain.exponentialRampToValueAtTime(0.01, this.audioContext.currentTime + 1);
-                
-                oscillator.start(this.audioContext.currentTime);
-                oscillator.stop(this.audioContext.currentTime + 1);
-                
-                this.updateStatus('Test tone played (440Hz)');
-            }
-
-            startVisualization() {
-                const animate = () => {
-                    if (!this.analyser) return;
-                    
-                    if (this.visualizerType === 'frequency') {
-                        this.analyser.getByteFrequencyData(this.dataArray);
-                        this.drawFrequency();
-                    } else {
-                        this.analyser.getByteTimeDomainData(this.dataArray);
-                        this.drawWaveform();
+                    stopRecording() {
+                        if (this.mediaRecorder && this.isRecording) {
+                            this.mediaRecorder.stop();
+                            this.isRecording = false;
+                        }
                     }
-                    
-                    this.updateAudioInfo();
-                    this.animationId = requestAnimationFrame(animate);
-                };
-                
-                animate();
-            }
 
-            drawFrequency() {
-                this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
-                
-                const barCount = 64;
-                const barWidth = this.canvas.width / barCount;
-                const barSpacing = 2;
-                
-                for (let i = 0; i < barCount; i++) {
-                    const dataIndex = Math.floor(i * this.dataArray.length / barCount);
-                    const barHeight = (this.dataArray[dataIndex] / 255) * this.canvas.height * 0.8;
-                    const x = i * barWidth;
-                    const y = this.canvas.height - barHeight;
-                    
-                    // Create gradient
-                    const gradient = this.ctx.createLinearGradient(0, y, 0, this.canvas.height);
-                    const hue = (i / barCount) * 360;
-                    gradient.addColorStop(0, `hsl(${hue}, 70%, 60%)`);
-                    gradient.addColorStop(1, `hsl(${hue}, 70%, 40%)`);
-                    
-                    this.ctx.fillStyle = gradient;
-                    this.ctx.fillRect(x + barSpacing/2, y, barWidth - barSpacing, barHeight);
-                    
-                    // Add glow effect
-                    this.ctx.shadowColor = `hsl(${hue}, 70%, 60%)`;
-                    this.ctx.shadowBlur = 10;
-                    this.ctx.fillRect(x + barSpacing/2, y, barWidth - barSpacing, barHeight);
-                    this.ctx.shadowBlur = 0;
-                }
-            }
+                    updateRecordingTimer() {
+                        if (!this.isRecording) return;
 
-            drawWaveform() {
-                this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
-                
-                this.ctx.lineWidth = 2;
-                this.ctx.strokeStyle = '#4CC9F0';
-                this.ctx.beginPath();
-                
-                const sliceWidth = this.canvas.width / this.dataArray.length;
-                let x = 0;
-                
-                for (let i = 0; i < this.dataArray.length; i++) {
-                    const v = this.dataArray[i] / 128.0;
-                    const y = v * this.canvas.height / 2;
-                    
-                    if (i === 0) {
-                        this.ctx.moveTo(x, y);
-                    } else {
-                        this.ctx.lineTo(x, y);
+                        const elapsed = Date.now() - this.recordingStartTime;
+                        const minutes = Math.floor(elapsed / 60000);
+                        const seconds = Math.floor((elapsed % 60000) / 1000);
+                        this.recordingTimer.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+
+                        setTimeout(() => this.updateRecordingTimer(), 1000);
                     }
-                    
-                    x += sliceWidth;
-                }
-                
-                this.ctx.lineTo(this.canvas.width, this.canvas.height / 2);
-                this.ctx.stroke();
-            }
 
-            clearCanvas() {
-                this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
-            }
+                    async startMicrophone() {
+                        try {
+                            this.audioContext = new (window.AudioContext || window.webkitAudioContext)();
 
-            updateAudioInfo() {
-                if (!this.dataArray) return;
-                
-                // Calculate average input level
-                const average = this.dataArray.reduce((sum, value) => sum + value, 0) / this.dataArray.length;
-                const inputLevel = Math.round((average / 255) * 100);
-                document.getElementById('inputLevel').textContent = inputLevel + '%';
-                
-                // Find dominant frequency
-                let maxIndex = 0;
-                let maxValue = 0;
-                for (let i = 0; i < this.dataArray.length; i++) {
-                    if (this.dataArray[i] > maxValue) {
-                        maxValue = this.dataArray[i];
-                        maxIndex = i;
+                            const constraints = {
+                                audio: {
+                                    deviceId: this.micSelect.value ? { exact: this.micSelect.value } : undefined,
+                                    echoCancellation: this.noiseReductionEnabled,
+                                    noiseSuppression: this.noiseReductionEnabled,
+                                    autoGainControl: true,
+                                    sampleRate: 44100
+                                }
+                            };
+
+                            this.stream = await navigator.mediaDevices.getUserMedia(constraints);
+
+                            // Create audio nodes
+                            this.microphone = this.audioContext.createMediaStreamSource(this.stream);
+                            this.analyser = this.audioContext.createAnalyser();
+                            this.gainNode = this.audioContext.createGain();
+                            this.echoGainNode = this.audioContext.createGain();
+
+                            // Configure analyser
+                            this.analyser.fftSize = 256;
+                            this.analyser.smoothingTimeConstant = 0.8;
+                            this.dataArray = new Uint8Array(this.analyser.frequencyBinCount);
+
+                            // Set initial volumes
+                            this.gainNode.gain.value = this.micVolumeSlider.value / 100;
+                            this.echoGainNode.gain.value = this.echoVolumeSlider.value / 100;
+
+                            // Connect nodes
+                            this.microphone.connect(this.analyser);
+                            this.microphone.connect(this.gainNode);
+
+                            if (this.echoEnabled) {
+                                this.gainNode.connect(this.echoGainNode);
+                                this.echoGainNode.connect(this.audioContext.destination);
+                            }
+
+                            this.startMicBtn.classList.add('active');
+                            this.audioPlaceholder.style.display = 'none';
+                            this.canvas.style.display = 'block';
+                            this.waveformContainer.style.display = 'none';
+                            this.startVisualization();
+
+                            this.updateTestResult('micAccess', 'success', 'Granted');
+                            this.updateTestResult('audioStream', 'success', 'Active');
+
+                            this.updateStatus('Microphone started successfully');
+                            document.getElementById('micStatus').textContent = 'Active';
+
+                            // Get microphone info
+                            const track = this.stream.getAudioTracks()[0];
+                            document.getElementById('micDevice').textContent = track.label || 'Unknown';
+
+                        } catch (error) {
+                            console.error('Error starting microphone:', error);
+                            this.updateTestResult('micAccess', 'error', 'Denied');
+                            this.updateStatus('Error accessing microphone: ' + error.message);
+                        }
                     }
-                }
-                
-                const nyquist = this.audioContext.sampleRate / 2;
-                const frequency = Math.round((maxIndex / this.dataArray.length) * nyquist);
-                document.getElementById('frequency').textContent = frequency + ' Hz';
-                
-                // Update noise level test
-                if (inputLevel < 5) {
-                    this.updateTestResult('noiseLevel', 'success', 'Low noise');
-                } else if (inputLevel < 20) {
-                    this.updateTestResult('noiseLevel', 'warning', 'Moderate noise');
-                } else {
-                    this.updateTestResult('noiseLevel', 'error', 'High noise');
-                }
-            }
 
-            updateCameraInfo() {
-                if (!this.videoStream) return;
-                
-                const track = this.videoStream.getVideoTracks()[0];
-                const settings = track.getSettings();
-                
-                document.getElementById('resolution').textContent = 
-                    `${settings.width}x${settings.height}`;
-                document.getElementById('cameraDevice').textContent = 
-                    track.label || 'Unknown Camera';
-                
-                // Update resolution test
-                const resolution = settings.width * settings.height;
-                if (resolution >= 921600) { // 1280x720
-                    this.updateTestResult('resolution', 'success', 'HD+');
-                } else if (resolution >= 307200) { // 640x480
-                    this.updateTestResult('resolution', 'warning', 'SD');
-                } else {
-                    this.updateTestResult('resolution', 'error', 'Low Res');
-                }
-            }
+                    stopMicrophone() {
+                        if (this.animationId) {
+                            cancelAnimationFrame(this.animationId);
+                            this.animationId = null;
+                        }
 
-            startFPSMonitoring() {
-                let lastTime = performance.now();
-                let frameCount = 0;
-                
-                const measureFPS = () => {
-                    if (!this.videoStream) return;
-                    
-                    frameCount++;
-                    const currentTime = performance.now();
-                    
-                    if (currentTime - lastTime >= 1000) {
-                        const fps = Math.round(frameCount * 1000 / (currentTime - lastTime));
-                        document.getElementById('fps').textContent = fps;
-                        
-                        if (fps >= 25) {
-                            this.updateTestResult('frameRate', 'success', `${fps} FPS`);
-                        } else if (fps >= 15) {
-                            this.updateTestResult('frameRate', 'warning', `${fps} FPS`);
+                        if (this.stream) {
+                            this.stream.getTracks().forEach(track => track.stop());
+                            this.stream = null;
+                        }
+
+                        if (this.audioContext) {
+                            this.audioContext.close();
+                            this.audioContext = null;
+                        }
+
+                        this.microphone = null;
+                        this.analyser = null;
+                        this.gainNode = null;
+                        this.echoGainNode = null;
+
+                        this.startMicBtn.classList.remove('active');
+                        this.clearCanvas();
+                        this.audioPlaceholder.style.display = 'block';
+                        this.canvas.style.display = 'none';
+                        this.waveformContainer.style.display = 'none';
+
+                        document.getElementById('micStatus').textContent = 'Inactive';
+                        document.getElementById('inputLevel').textContent = '-';
+                        document.getElementById('frequency').textContent = '-';
+
+                        this.updateStatus('Microphone stopped');
+                    }
+
+                    toggleEcho() {
+                        this.echoEnabled = !this.echoEnabled;
+                        this.toggleEchoBtn.innerHTML = `<i class="fas fa-volume-up"></i><span>Echo: ${this.echoEnabled ? 'ON' : 'OFF'}</span>`;
+                        document.getElementById('echoStatus').textContent = this.echoEnabled ? 'ON' : 'OFF';
+
+                        if (this.echoEnabled && this.gainNode && this.echoGainNode) {
+                            this.gainNode.connect(this.echoGainNode);
+                            this.echoGainNode.connect(this.audioContext.destination);
+                            this.updateTestResult('echoStatus', 'success', 'Working');
+                        } else if (this.gainNode && this.echoGainNode) {
+                            this.gainNode.disconnect(this.echoGainNode);
+                            this.echoGainNode.disconnect(this.audioContext.destination);
+                        }
+
+                        this.updateStatus(`Echo ${this.echoEnabled ? 'enabled' : 'disabled'}`);
+                    }
+
+                    toggleNoiseReduction() {
+                        this.noiseReductionEnabled = !this.noiseReductionEnabled;
+                        this.noiseReductionBtn.classList.toggle('active', this.noiseReductionEnabled);
+                        this.noiseReductionBtn.innerHTML = `<i class="fas fa-volume-mute"></i><span>${this.noiseReductionEnabled ? 'Noise Reduction: ON' : 'Noise Reduction'}</span>`;
+
+                        if (this.stream) {
+                            this.stopMicrophone();
+                            this.startMicrophone();
+                        }
+                    }
+
+                    toggleVisualizer() {
+                        this.visualizerType = this.visualizerType === 'frequency' ? 'waveform' : 'frequency';
+                        this.toggleVisualizerBtn.innerHTML = `<i class="fas fa-${this.visualizerType === 'frequency' ? 'wave-square' : 'chart-bar'}"></i><span>${this.visualizerType === 'frequency' ? 'Waveform' : 'Frequency'}</span>`;
+
+                        if (this.visualizerType === 'waveform') {
+                            this.canvas.style.display = 'none';
+                            this.waveformContainer.style.display = 'block';
                         } else {
-                            this.updateTestResult('frameRate', 'error', `${fps} FPS`);
+                            this.canvas.style.display = 'block';
+                            this.waveformContainer.style.display = 'none';
                         }
-                        
-                        frameCount = 0;
-                        lastTime = currentTime;
                     }
-                    
-                    requestAnimationFrame(measureFPS);
-                };
-                
-                measureFPS();
-            }
 
-            updateTestResult(testId, status, text) {
-                const icon = document.getElementById(testId + 'Status');
-                const textElement = document.getElementById(testId + 'Text');
-                
-                if (icon) {
-                    icon.className = `status-icon ${status}`;
-                }
-                if (textElement) {
-                    textElement.textContent = text;
-                }
-            }
+                    playTestTone() {
+                        if (!this.audioContext) {
+                            this.audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                        }
 
-            updateStatus(message) {
-                this.statusMessage.textContent = message;
-                console.log('AV Test Studio Pro:', message);
-            }
+                        const oscillator = this.audioContext.createOscillator();
+                        const gainNode = this.audioContext.createGain();
 
-            // Diagnostics methods
-            updateDiagnostics() {
-                // Battery status
-                if ('getBattery' in navigator) {
-                    navigator.getBattery().then(battery => {
-                        this.batteryLevel.textContent = Math.round(battery.level * 100) + '%';
-                    });
-                } else {
-                    this.batteryLevel.textContent = 'N/A';
-                }
-                
-                // Memory usage (experimental)
-                if ('memory' in performance) {
-                    const memory = performance.memory;
-                    const usage = Math.round((memory.usedJSHeapSize / memory.jsHeapSizeLimit) * 100);
-                    this.memoryUsage.textContent = usage + '%';
-                } else {
-                    this.memoryUsage.textContent = 'N/A';
-                }
-                
-                // Network speed (estimate)
-                if ('connection' in navigator) {
-                    const connection = navigator.connection;
-                    if (connection && connection.downlink) {
-                        this.networkSpeed.textContent = connection.downlink + ' Mbps';
-                    } else {
-                        this.networkSpeed.textContent = 'N/A';
+                        oscillator.connect(gainNode);
+                        gainNode.connect(this.audioContext.destination);
+
+                        oscillator.frequency.value = 440; // A4 note
+                        oscillator.type = 'sine';
+
+                        gainNode.gain.setValueAtTime(0.3, this.audioContext.currentTime);
+                        gainNode.gain.exponentialRampToValueAtTime(0.01, this.audioContext.currentTime + 1);
+
+                        oscillator.start(this.audioContext.currentTime);
+                        oscillator.stop(this.audioContext.currentTime + 1);
+
+                        this.updateStatus('Test tone played (440Hz)');
                     }
-                } else {
-                    this.networkSpeed.textContent = 'N/A';
+
+                    startVisualization() {
+                        const animate = () => {
+                            if (!this.analyser) return;
+
+                            if (this.visualizerType === 'frequency') {
+                                this.analyser.getByteFrequencyData(this.dataArray);
+                                this.drawFrequency();
+                            } else {
+                                this.analyser.getByteTimeDomainData(this.dataArray);
+                                this.drawWaveform();
+                            }
+
+                            this.updateAudioInfo();
+                            this.animationId = requestAnimationFrame(animate);
+                        };
+
+                        animate();
+                    }
+
+                    drawFrequency() {
+                        this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+
+                        const barCount = 64;
+                        const barWidth = this.canvas.width / barCount;
+                        const barSpacing = 2;
+
+                        for (let i = 0; i < barCount; i++) {
+                            const dataIndex = Math.floor(i * this.dataArray.length / barCount);
+                            const barHeight = (this.dataArray[dataIndex] / 255) * this.canvas.height * 0.8;
+                            const x = i * barWidth;
+                            const y = this.canvas.height - barHeight;
+
+                            // Create gradient
+                            const gradient = this.ctx.createLinearGradient(0, y, 0, this.canvas.height);
+                            const hue = (i / barCount) * 360;
+                            gradient.addColorStop(0, `hsl(${hue}, 70%, 60%)`);
+                            gradient.addColorStop(1, `hsl(${hue}, 70%, 40%)`);
+
+                            this.ctx.fillStyle = gradient;
+                            this.ctx.fillRect(x + barSpacing / 2, y, barWidth - barSpacing, barHeight);
+
+                            // Add glow effect
+                            this.ctx.shadowColor = `hsl(${hue}, 70%, 60%)`;
+                            this.ctx.shadowBlur = 10;
+                            this.ctx.fillRect(x + barSpacing / 2, y, barWidth - barSpacing, barHeight);
+                            this.ctx.shadowBlur = 0;
+                        }
+                    }
+
+                    drawWaveform() {
+                        this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+
+                        this.ctx.lineWidth = 2;
+                        this.ctx.strokeStyle = '#4CC9F0';
+                        this.ctx.beginPath();
+
+                        const sliceWidth = this.canvas.width / this.dataArray.length;
+                        let x = 0;
+
+                        for (let i = 0; i < this.dataArray.length; i++) {
+                            const v = this.dataArray[i] / 128.0;
+                            const y = v * this.canvas.height / 2;
+
+                            if (i === 0) {
+                                this.ctx.moveTo(x, y);
+                            } else {
+                                this.ctx.lineTo(x, y);
+                            }
+
+                            x += sliceWidth;
+                        }
+
+                        this.ctx.lineTo(this.canvas.width, this.canvas.height / 2);
+                        this.ctx.stroke();
+                    }
+
+                    clearCanvas() {
+                        this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+                    }
+
+                    updateAudioInfo() {
+                        if (!this.dataArray) return;
+
+                        // Calculate average input level
+                        const average = this.dataArray.reduce((sum, value) => sum + value, 0) / this.dataArray.length;
+                        const inputLevel = Math.round((average / 255) * 100);
+                        document.getElementById('inputLevel').textContent = inputLevel + '%';
+
+                        // Find dominant frequency
+                        let maxIndex = 0;
+                        let maxValue = 0;
+                        for (let i = 0; i < this.dataArray.length; i++) {
+                            if (this.dataArray[i] > maxValue) {
+                                maxValue = this.dataArray[i];
+                                maxIndex = i;
+                            }
+                        }
+
+                        const nyquist = this.audioContext.sampleRate / 2;
+                        const frequency = Math.round((maxIndex / this.dataArray.length) * nyquist);
+                        document.getElementById('frequency').textContent = frequency + ' Hz';
+
+                        // Update noise level test
+                        if (inputLevel < 5) {
+                            this.updateTestResult('noiseLevel', 'success', 'Low noise');
+                        } else if (inputLevel < 20) {
+                            this.updateTestResult('noiseLevel', 'warning', 'Moderate noise');
+                        } else {
+                            this.updateTestResult('noiseLevel', 'error', 'High noise');
+                        }
+                    }
+
+                    updateCameraInfo() {
+                        if (!this.videoStream) return;
+
+                        const track = this.videoStream.getVideoTracks()[0];
+                        const settings = track.getSettings();
+
+                        document.getElementById('resolution').textContent =
+                            `${settings.width}x${settings.height}`;
+                        document.getElementById('cameraDevice').textContent =
+                            track.label || 'Unknown Camera';
+
+                        // Update resolution test
+                        const resolution = settings.width * settings.height;
+                        if (resolution >= 921600) { // 1280x720
+                            this.updateTestResult('resolution', 'success', 'HD+');
+                        } else if (resolution >= 307200) { // 640x480
+                            this.updateTestResult('resolution', 'warning', 'SD');
+                        } else {
+                            this.updateTestResult('resolution', 'error', 'Low Res');
+                        }
+                    }
+
+                    startFPSMonitoring() {
+                        let lastTime = performance.now();
+                        let frameCount = 0;
+
+                        const measureFPS = () => {
+                            if (!this.videoStream) return;
+
+                            frameCount++;
+                            const currentTime = performance.now();
+
+                            if (currentTime - lastTime >= 1000) {
+                                const fps = Math.round(frameCount * 1000 / (currentTime - lastTime));
+                                document.getElementById('fps').textContent = fps;
+
+                                if (fps >= 25) {
+                                    this.updateTestResult('frameRate', 'success', `${fps} FPS`);
+                                } else if (fps >= 15) {
+                                    this.updateTestResult('frameRate', 'warning', `${fps} FPS`);
+                                } else {
+                                    this.updateTestResult('frameRate', 'error', `${fps} FPS`);
+                                }
+
+                                frameCount = 0;
+                                lastTime = currentTime;
+                            }
+
+                            requestAnimationFrame(measureFPS);
+                        };
+
+                        measureFPS();
+                    }
+
+                    updateTestResult(testId, status, text) {
+                        const icon = document.getElementById(testId + 'Status');
+                        const textElement = document.getElementById(testId + 'Text');
+
+                        if (icon) {
+                            icon.className = `status-icon ${status}`;
+                        }
+                        if (textElement) {
+                            textElement.textContent = text;
+                        }
+                    }
+
+                    updateStatus(message) {
+                        this.statusMessage.textContent = message;
+                        console.log('AV Test Studio Pro:', message);
+                    }
+
+                    // Diagnostics methods
+                    updateDiagnostics() {
+                        // Battery status
+                        if ('getBattery' in navigator) {
+                            navigator.getBattery().then(battery => {
+                                this.batteryLevel.textContent = Math.round(battery.level * 100) + '%';
+                            });
+                        } else {
+                            this.batteryLevel.textContent = 'N/A';
+                        }
+
+                        // Memory usage (experimental)
+                        if ('memory' in performance) {
+                            const memory = performance.memory;
+                            const usage = Math.round((memory.usedJSHeapSize / memory.jsHeapSizeLimit) * 100);
+                            this.memoryUsage.textContent = usage + '%';
+                        } else {
+                            this.memoryUsage.textContent = 'N/A';
+                        }
+
+                        // Network speed (estimate)
+                        if ('connection' in navigator) {
+                            const connection = navigator.connection;
+                            if (connection && connection.downlink) {
+                                this.networkSpeed.textContent = connection.downlink + ' Mbps';
+                            } else {
+                                this.networkSpeed.textContent = 'N/A';
+                            }
+                        } else {
+                            this.networkSpeed.textContent = 'N/A';
+                        }
+
+                        // CPU temperature (not available in browsers for security reasons)
+                        this.cpuTemp.textContent = 'N/A';
+                    }
+
+                    startDiagnosticsUpdate() {
+                        setInterval(() => {
+                            this.updateDiagnostics();
+                        }, 5000);
+                    }
+
+                    runFullDiagnostics() {
+                        this.updateStatus('Running full diagnostics...');
+
+                        // Simulate diagnostic tests
+                        setTimeout(() => {
+                            this.updateStatus('Diagnostics complete: All systems operational');
+                            this.batteryLevel.textContent = '85%';
+                            this.memoryUsage.textContent = '42%';
+                            this.networkSpeed.textContent = '45.2 Mbps';
+                            this.cpuTemp.textContent = '62°C';
+                        }, 2000);
+                    }
                 }
-                
-                // CPU temperature (not available in browsers for security reasons)
-                this.cpuTemp.textContent = 'N/A';
-            }
 
-            startDiagnosticsUpdate() {
-                setInterval(() => {
-                    this.updateDiagnostics();
-                }, 5000);
-            }
-
-            runFullDiagnostics() {
-                this.updateStatus('Running full diagnostics...');
-                
-                // Simulate diagnostic tests
-                setTimeout(() => {
-                    this.updateStatus('Diagnostics complete: All systems operational');
-                    this.batteryLevel.textContent = '85%';
-                    this.memoryUsage.textContent = '42%';
-                    this.networkSpeed.textContent = '45.2 Mbps';
-                    this.cpuTemp.textContent = '62°C';
-                }, 2000);
-            }
-        }
-
-        // Initialize the application when the page loads
-        document.addEventListener('DOMContentLoaded', () => {
-            new AVTestStudioPro();
-        });
-    </script>
+                // Initialize the application when the page loads
+                document.addEventListener('DOMContentLoaded', () => {
+                    new AVTestStudioPro();
+                });
+            </script>
 </body>
+
 </html>

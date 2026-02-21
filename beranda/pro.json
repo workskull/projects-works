@@ -1,56 +1,98 @@
 [
     {
-        "title": "Workskull-Website",
-        "desc": "Landing Page untuk Workskull",
-        "tech": "HTML/CSS/JS",
+        "title": "Workskull-Website | Main Pages",
+        "desc": "Landing Page untuk Workskull Games",
+        "tech": "Projects | <i class='fa-solid fa-skull'></i> | Workskull Team",
         "link": "https://workskull.pages.dev/"
     },
     {
-        "title": "Skenpat-People",
-        "desc": "Portal Digital Terpadu OSIS SMKN 4 Banjarmasin",
-        "tech": "HTML/CSS/JS",
+        "title": "Skenpat-People | SMKN4BJM",
+        "desc": "Portal Digital Terpadu dari OSIS SMKN 4 Banjarmasin untuk Warga Skenpat.",
+        "tech": "Projects | <i class='fa-solid fa-school'></i> | Skenpat-People",
         "link": "https://skenpat.pages.dev/"
+    },
+    {
+        "title": "Green Generation | SMKN4BJM",
+        "desc": "Portal Digital Terpadu dari Green Generation untuk Warga Skenpat.",
+        "tech": "Projects | <i class='fa-solid fa-leaf'></i> | Green Generation",
+        "link": "https:/green.wasmer.app/"
+    },
+    {
+        "title": "Palang Merah Remaja | SMKN4BJM",
+        "desc": "Portal Digital Terpadu dari Palang Merah Remaja untuk Warga Skenpat.",
+        "tech": "Projects | <i class='fa-solid fa-heart'></i> | Palang Merah Remaja",
+        "link": "https:/p3k.kinsta.page/"
     },
     {
         "title": "Muslim-tools",
         "desc": "Alat belajar Islam, tersedia <a href='/projects/islam/alat/tasbih'><b>Tasbih</b></a> dan <a href='/projects/islam/alat/zakat'><b>Zakat</b></a>",
-        "tech": "HTML/CSS/JS",
-        "link": "./projects/islam"
+        "tech": "Projects | <i class='fa-solid fa-moon'></i> | Thio Saputra",
+        "link": "../projects/islam"
     },
     {
         "title": "Berbagi - Quick Note",
         "desc": "Aplikasi catatan cepat dengan tampilan browser",
-        "tech": "HTML/CSS/JS",
-        "link": "./projects/berbagi/note"
+        "tech": "Projects | <i class='fa-solid fa-note-sticky'></i> | Thio Saputra",
+        "link": "../projects/berbagi/note.html"
     },
     {
-        "title": "GitDev Tools Web-App",
+        "title": "Nokiafied | <i>Low-Quality Video</i>",
+        "desc": "Aplikasi Web untuk Mengubah Kualitas Video Menjadi <i>Low-Quality</i>",
+        "tech": "Sponsor | <i class='fa-solid fa-ad'></i> | simply-zaki",
+        "link": "https://nokiafied.pages.dev/"
+    },
+    {
+        "title": "Deploy-Your-Things | Daftar Deployment",
+        "desc": "Platform kurasi layanan deployment gratis dari seluruh dunia.",
+        "tech": "Daftar | <i class='fa-solid fa-cloud'></i> | Thio Saputra",
+        "link": "../projects/daftar/deploy"
+    },
+    {
+        "title": "Game-Jadul-Worth-It | Daftar Game",
+        "desc": "Platform kurasi game-game jadul yang masih layak dimainkan.",
+        "tech": "Daftar | <i class='fa-solid fa-gamepad'></i> | Thio Saputra",
+        "link": "../projects/daftar/game"
+    },
+    {
+        "title": "GitDev Tools Web-App | Alat Pintas Dev",
         "desc": "Alat untuk memudahkan pengembangan project",
-        "tech": "HTML/CSS/JS",
+        "tech": "Projects | <i class='fa-brands fa-github'></i> | Thio Saputra",
         "link": "https://flessan.pages.dev/git"
     },
     {
-        "title": "Hafilist",
+        "title": "Hafilist | Atur Keuangan",
         "desc": "Pelacak Keuangan Pribadi dengan fitur pelacakan pengeluaran dan pemasukan, serta fitur pelacakan tabungan.",
-        "tech": "HTML/CSS/JS",
-        "link": "./projects/mengatur/hafilist"
+        "tech": "Projects | <i class='fa-solid fa-scale-unbalanced-flip'></i> | Thio Saputra",
+        "link": "../projects/mengatur/hafilist"
     },
     {
-        "title": "",
-        "desc": "Dashboard analitik data real-time menggunakan library visualisasi grafik terkini.",
-        "tech": "HTML/CSS/JS/PHP",
-        "link": "#"
+        "title": "Izinnn | Atur Administrasi",
+        "desc": "Aplikasi Web pemantau izin untuk rapat atau pertemuan.",
+        "tech": "Projects | <i class='fa-solid fa-pray'></i> | Thio Saputra",
+        "link": "https://skenpintas.oneapp.dev"
     },
     {
-        "title": "Skull Chat App",
-        "desc": "Aplikasi chatting real-time dengan enkripsi end-to-end dan tema gelap.",
-        "tech": "HTML/CSS/JS/PHP",
-        "link": "#"
+        "title": "Skenpat-Wheel | Spin",
+        "desc": "Aplikasi Web untuk memutar roda.",
+        "tech": "Projects | <i class='fa-solid fa-dharmachakra'></i> | Thio Saputra",
+        "link": "https://skenpat.pages.dev/spin"
     },
     {
-        "title": "CloudSec Manager",
+        "title": "Skenpat-Clock-Chess | Atur Waktu",
+        "desc": "Aplikasi pemantau waktu permainan catur dengan fitur timer yang sugih dan histori.",
+        "tech": "Projects | <i class='fa-solid fa-chess'></i> | Thio Saputra",
+        "link": "../projects/catur"
+    },
+    {
+        "title": "AV Test Studio | Tes Kamera",
         "desc": "Tools manajemen keamanan cloud infrastructure untuk startup.",
-        "tech": "HTML/CSS/JS/PHP",
-        "link": "#"
+        "tech": "Projects | <i class='fa-solid fa-video'></i> | Thio Saputra",
+        "link": "../projects/tes/cam"
+    },
+    {
+        "title": "Analog Clock | Jam Analog",
+        "desc": "Jam analog dengan tampilan modern dan fitur yang sugih.",
+        "tech": "Projects | <i class='fa-solid fa-clock'></i> | Thio Saputra",
+        "link": "../projects/tes/jam"
     }
 ]
