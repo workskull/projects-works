@@ -94,5 +94,11 @@
         "desc": "Jam analog dengan tampilan modern dan fitur yang sugih.",
         "tech": "Projects | <i class='fa-solid fa-clock'></i> | Thio Saputra",
         "link": "../projects/tes/jam"
+    },
+    {
+        "title": "Steam Markup Generator | Alat Komentar Steam",
+        "desc": "Alat untuk memudahkan pembuatan markup steam.",
+        "tech": "Projects | <i class='fa-brands fa-steam'></i> | Thio Saputra",
+        "link": "../projects/steam"
     }
 ]
