@@ -21,11 +21,11 @@
         "title": "Palang Merah Remaja | SMKN4BJM",
         "desc": "Portal Digital Terpadu dari Palang Merah Remaja untuk Warga Skenpat.",
         "tech": "Projects | <i class='fa-solid fa-heart'></i> | Palang Merah Remaja",
-        "link": "https://p3k.kinsta.page/"
+        "link": "https://pmr.likesyou.org/"
     },
     {
         "title": "Muslim-tools",
-        "desc": "Alat belajar Islam, tersedia <a href='/projects/islam/alat/tasbih'><b>Tasbih</b></a> dan <a href='/projects/islam/alat/zakat'><b>Zakat</b></a>",
+        "desc": "Alat belajar Islam, tersedia <a href='/projects/islam/alat/tasbih'><b>Tasbih</b></a> dan <a href='./projects/islam/alat/zakat'><b>Zakat</b></a>",
         "tech": "Projects | <i class='fa-solid fa-moon'></i> | Thio Saputra",
         "link": "../projects/islam"
     },
